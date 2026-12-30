@@ -1,0 +1,43 @@
+/* Files and Search as a two-part switch on a track under the folder cover */
+.row {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  margin: 0 var(--space-8) var(--space-8);
+  padding: var(--space-2);
+  border-radius: var(--corner-card);
+  background: var(--ink-900);
+}
+
+.tab {
+  position: relative;
+  flex: 1;
+  height: calc(var(--control-height) - 2 * var(--space-2));
+  margin: 0;
+  padding-inline: var(--space-12);
+  border: 0;
+  border-radius: var(--corner-control);
+  background: transparent;
+  color: var(--ink-400);
+  font: inherit;
+  font-size: var(--text-12);
+  font-weight: var(--weight-text);
+  line-height: var(--line-12);
+  cursor: default;
+  transition: background-color var(--motion-press) linear;
+}
+
+.tab:hover {
+  color: var(--ink-200);
+}
+
+/* The chosen part is lighter and strong, so its color is not its only sign */
+.tab[aria-selected="true"] {
+  background: var(--ink-750);
+  color: var(--ink-100);
+  font-weight: var(--weight-strong);
+}
+
+.tab:focus-visible {
+  outline-offset: calc(-1 * var(--ring-width));
+}

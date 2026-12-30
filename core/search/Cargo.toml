@@ -1,0 +1,20 @@
+[package]
+name = "search"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+folder_source = { version = "0.1.0", path = "../folder_source" }
+regex = "=1.13.2"
+thiserror = "=2.0.21"
+tokio = { version = "=1.55.0", features = ["rt", "sync"] }
+tracing = "=0.1.45"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+ssh_connection = { path = "../ssh_connection" }
+sysconf = { path = "../sysconf" }
+tempfile = "=3.27.0"
+tokio = { version = "=1.55.0", features = ["macros", "rt", "rt-multi-thread", "time"] }

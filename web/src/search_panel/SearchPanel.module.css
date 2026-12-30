@@ -1,0 +1,216 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  height: 100%;
+  min-height: 0;
+  padding: var(--space-8) 0;
+  color: var(--ink-300);
+  font-size: var(--text-13);
+  line-height: var(--line-13);
+}
+
+/* One field that holds the text and the two switches */
+.fieldBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline: var(--space-8);
+  padding-inline-end: var(--space-2);
+  border: var(--hairline) solid var(--ink-500);
+  border-radius: var(--corner-control);
+  background: var(--ink-900);
+}
+
+.fieldBox:focus-within {
+  outline: var(--ring-width) solid var(--iris-400);
+  outline-offset: var(--ring-offset);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-height);
+  margin: 0;
+  padding: 0 var(--space-8);
+  border: 0;
+  background: transparent;
+  color: var(--ink-200);
+  font: inherit;
+  font-size: var(--text-14);
+  line-height: var(--line-14);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--ink-400);
+  opacity: 1;
+}
+
+.missing {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin: 0 var(--space-8);
+  color: var(--amber-300);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+}
+
+.missing:empty {
+  display: none;
+}
+
+.missing svg {
+  flex: none;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: var(--control-height);
+  margin-inline: var(--space-8);
+}
+
+.count {
+  margin: 0;
+  color: var(--ink-400);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+}
+
+.note {
+  margin: 0 var(--space-8);
+  color: var(--ink-400);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+}
+
+.results {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fileHeading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-4) var(--space-8);
+  color: var(--ink-100);
+  white-space: nowrap;
+}
+
+.fileName {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: var(--weight-strong);
+  text-overflow: ellipsis;
+}
+
+.fileFolder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-400);
+  font-size: var(--text-12);
+  text-overflow: ellipsis;
+}
+
+.fileCount {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--ink-400);
+  font-size: var(--text-12);
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  width: 100%;
+  height: var(--row-height);
+  margin: 0;
+  padding: 0 var(--space-8) 0 var(--space-12);
+  align-items: center;
+  border: 0;
+  border-radius: var(--corner-control);
+  background: transparent;
+  color: var(--ink-300);
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.line:hover {
+  background: var(--ink-800);
+}
+
+/* Inside the row, so the scroll box does not cut the ring */
+.line:focus-visible {
+  outline-offset: calc(-1 * var(--ring-width));
+}
+
+.number {
+  flex: none;
+  min-width: 2.5ch;
+  color: var(--ink-400);
+  font-family: var(--font-code);
+  font-size: var(--text-12);
+  text-align: end;
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-code);
+  font-size: var(--text-12);
+  text-overflow: ellipsis;
+}
+
+.match {
+  border-radius: var(--corner-flat);
+  background: var(--amber-900);
+  color: var(--ink-100);
+  font-weight: var(--weight-strong);
+}
+
+/* A search that found nothing: the search icon and the pattern */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-32) var(--space-16) 0;
+  color: var(--ink-400);
+  font-size: var(--text-13);
+  line-height: var(--line-13);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.empty > svg {
+  color: var(--ink-500);
+}
+
+/* The code of a hidden character is not text of the file */
+.code {
+  color: var(--apricot-300);
+}

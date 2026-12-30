@@ -1,0 +1,11 @@
+.icon {
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: none;
+  stroke: currentColor;
+  /* The drawing has 24 units on a 16 px side, so the line is scaled to stay at the token */
+  stroke-width: calc(var(--icon-stroke) * 24 / 16);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -1,0 +1,61 @@
+/* The cells, and the contents beside or over them; their layers stay among themselves, so the find bar lies over the menu of a cell */
+.frame {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+}
+
+/* One scroll area; the frame lies under the list and is as high as it, so both scroll together */
+.area {
+  position: relative;
+  height: 100%;
+  overflow: hidden auto;
+  background: var(--ink-900);
+  scrollbar-color: var(--ink-600) transparent;
+  /* The list moves the view itself when something above it grows, since WebKit does not */
+  overflow-anchor: none;
+}
+
+.sheet {
+  position: relative;
+  min-height: 100%;
+}
+
+.holder {
+  position: absolute;
+  inset: 0;
+}
+
+/* The pointer goes through the list to the frame, apart from the boxes, gutters, bars, and menus */
+.list {
+  position: relative;
+  pointer-events: none;
+}
+
+.addBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: var(--space-48);
+  pointer-events: auto;
+}
+
+/* Lies over the edges of both cells, since the gap is lower than a button */
+.addButtons {
+  z-index: var(--layer-raised);
+  display: flex;
+  gap: var(--space-8);
+  border-radius: var(--corner-control);
+  background: var(--ink-900);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-press) linear;
+}
+
+.addBar:hover > .addButtons,
+.addBar:focus-within > .addButtons,
+.addBar[data-last="true"] > .addButtons {
+  opacity: 1;
+  pointer-events: auto;
+}

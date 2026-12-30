@@ -1,0 +1,63 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.label {
+  color: var(--ink-300);
+  font-size: var(--text-13);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-13);
+}
+
+/* Seven rows, and then it scrolls */
+.list {
+  max-height: calc(7 * var(--control-height) + 2 * var(--space-4));
+  margin: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+  border: var(--hairline) solid var(--ink-750);
+  border-radius: var(--corner-card);
+  background: var(--ink-900);
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--control-height);
+  padding: 0 var(--space-12);
+  overflow: hidden;
+  border-radius: var(--corner-control);
+  font-size: var(--text-14);
+  line-height: var(--control-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--fill-hover);
+}
+
+.row[aria-selected="true"] {
+  background: var(--ink-750);
+  color: var(--ink-100);
+}
+
+.fontName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The tick of the chosen font, a second sign beside its fill */
+.tick {
+  display: flex;
+  flex: none;
+  color: var(--iris-300);
+}

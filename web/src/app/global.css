@@ -1,0 +1,366 @@
+/* Holds what every page of the front end shares
+   - No component holds a raw color, size, or time: each one names a token here
+   - The rule for less motion sets the movement tokens, so every component follows it */
+@layer reset, tokens, base;
+
+@layer reset {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+}
+
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    /* The ink scale of the window, leaning toward iris, darkest first */
+    --ink-950: #111216;
+    --ink-900: #16171c;
+    --ink-850: #1c1d23;
+    --ink-800: #22242b;
+    --ink-750: #2a2c34;
+    --ink-700: #33363f;
+    --ink-600: #4b4f5b;
+    --ink-500: #6e7381;
+    --ink-400: #9da1ae;
+    --ink-300: #bcc0ca;
+    --ink-200: #dadce3;
+    --ink-100: #f1f2f5;
+
+    /* Brand and accent */
+    --iris-100: #e6ecff;
+    --iris-200: #c8d5fe;
+    --iris-300: #a2b4fb;
+    --iris-400: #8497f5;
+    --iris-600: #404cbf;
+    --iris-650: #3e498b;
+    --iris-750: #3b4265;
+    --iris-800: #2c3263;
+    --iris-900: #1f2242;
+    --apricot-200: #fdd6af;
+    --apricot-300: #f8b47c;
+    --apricot-400: #ee9153;
+    --apricot-900: #342118;
+
+    /* States, each shown with an icon and a word */
+    --red-300: #faa099;
+    --red-600: #bc382f;
+    --red-900: #391a18;
+    --amber-300: #facc54;
+    --amber-900: #342814;
+    --green-300: #6ed4a8;
+
+    /* The other colors of a terminal, and a bracket with no partner on a selection */
+    --sky-300: #54c9e3;
+    --rose-300: #f29bc5;
+    --red-200: #ebb4af;
+
+    /* Code colors of VS Code, from Dark Modern, Dark Plus, and Dark (Visual Studio); (c) Microsoft Corporation, MIT licence */
+    --code-plain: #cccccc;
+    --code-operator: #d4d4d4;
+    --code-keyword: #569cd6;
+    --code-control: #c586c0;
+    --code-function: #dcdcaa;
+    --code-type: #4ec9b0;
+    --code-variable: #9cdcfe;
+    --code-constant: #4fc1ff;
+    --code-text: #ce9178;
+    --code-number: #b5cea8;
+    --code-escape: #d7ba7d;
+    --code-regexp: #d16969;
+    --code-comment: #6a9955;
+    --code-tag: #569cd6;
+    --code-tag-sign: #858585;
+    --code-attribute: #9cdcfe;
+    --code-selector: #d7ba7d;
+    --code-json-key: #9cdcfe;
+    --code-bare-text: #ce9178;
+    --code-css-value: #ce9178;
+    --code-strong: #569cd6;
+    --code-list-sign: #6796e6;
+    --code-quote-sign: #6a9955;
+    --code-inline-code: #ce9178;
+
+    /* The nearest steps that keep 4.5:1 on a search match, amber-900 */
+    --code-regexp-matched: #da7170;
+    --code-comment-matched: #6f9c5b;
+    --code-tag-sign-matched: #909090;
+    --code-quote-sign-matched: #6f9c5b;
+
+    /* The nearest steps that keep 4.5:1 on a selection, iris-650 */
+    --code-keyword-selected: #86c5fb;
+    --code-control-selected: #e7ace2;
+    --code-type-selected: #5fd2b9;
+    --code-constant-selected: #6dc9ff;
+    --code-text-selected: #e9b39c;
+    --code-escape-selected: #d9bc7f;
+    --code-regexp-selected: #ffa8a6;
+    --code-comment-selected: #9ccc87;
+    --code-tag-selected: #86c5fb;
+    --code-tag-sign-selected: #bfbfbf;
+    --code-selector-selected: #d9bc7f;
+    --code-bare-text-selected: #e9b39c;
+    --code-css-value-selected: #e9b39c;
+    --code-strong-selected: #86c5fb;
+    --code-list-sign-selected: #9cc1fe;
+    --code-quote-sign-selected: #9ccc87;
+    --code-inline-code-selected: #e9b39c;
+
+    /* Code colors of the light page, from Light Modern, Light Plus, and Light (Visual Studio) of VS Code, each at least 4.5:1 on paper-200 and amber-100 */
+    --code-plain-light: #3b3b3b;
+    --code-operator-light: #000000;
+    --code-keyword-light: #0000ff;
+    --code-control-light: #ab01d6;
+    --code-function-light: #795e26;
+    --code-type-light: #0e708a;
+    --code-variable-light: #001080;
+    --code-constant-light: #0669b5;
+    --code-text-light: #a31515;
+    --code-number-light: #04764d;
+    --code-escape-light: #d00402;
+    --code-regexp-light: #811f3f;
+    --code-comment-light: #057804;
+    --code-tag-light: #800000;
+    --code-tag-sign-light: #800000;
+    --code-attribute-light: #cf0704;
+    --code-selector-light: #800000;
+    --code-json-key-light: #0451a5;
+    --code-bare-text-light: #0000ff;
+    --code-css-value-light: #0451a5;
+    --code-strong-light: #000080;
+    --code-list-sign-light: #0451a5;
+    --code-quote-sign-light: #0451a5;
+    --code-inline-code-light: #800000;
+
+    /* The light page: warm paper, cool dark type, and its accents */
+    --paper-50: #faf8f3;
+    --paper-100: #f3f0e8;
+    --paper-200: #e9e5da;
+    --paper-300: #d6d0c2;
+    --paper-500: #8f8878;
+    --type-900: #1b1d27;
+    --type-800: #2d303b;
+    --type-700: #464a56;
+    --type-600: #5a5e6b;
+    --iris-150: #dde3fb;
+    --iris-350: #94a1da;
+    --iris-700: #3540a8;
+    --apricot-50: #f8e9da;
+    --apricot-600: #b8591c;
+    --apricot-700: #a34b12;
+    --amber-100: #fbe7a6;
+    --amber-800: #7a5400;
+    --rose-800: #9c2f64;
+    --white: #fff;
+
+    /* The band gradients: iris into the surface under them */
+    --band-dark: linear-gradient(
+      120deg,
+      var(--iris-800),
+      var(--iris-900) 55%,
+      var(--ink-900)
+    );
+    --band-frame: linear-gradient(
+      120deg,
+      var(--iris-800),
+      var(--iris-900) 55%,
+      var(--ink-950)
+    );
+    --band-overlay: linear-gradient(
+      120deg,
+      var(--iris-800),
+      var(--iris-900) 55%,
+      var(--ink-850)
+    );
+    --band-light: linear-gradient(120deg, var(--iris-150), var(--paper-100));
+
+    /* The window behind an overlay */
+    --scrim: color-mix(in srgb, var(--ink-950) 55%, transparent);
+
+    /* Typefaces */
+    --font-interface: "Inter", system-ui, sans-serif;
+    --font-heading: "Source Serif 4", ui-serif, serif;
+    --font-code: "JetBrains Mono", ui-monospace, monospace;
+    --weight-text: 400;
+    --weight-strong: 600;
+
+    /* Interface type sizes, each named by its size in px at the default root size */
+    --text-12: 0.75rem;
+    --line-12: calc(16 / 12);
+    --text-13: 0.8125rem;
+    --line-13: calc(20 / 13);
+    --text-14: 0.875rem;
+    --line-14: calc(20 / 14);
+    --text-15: 0.9375rem;
+    --line-15: calc(20 / 15);
+    --text-16: 1rem;
+    --line-16: calc(24 / 16);
+    --text-17: 1.0625rem;
+    --line-17: calc(24 / 17);
+    --text-22: 1.375rem;
+    --line-22: calc(28 / 22);
+    --text-28: 1.75rem;
+    --line-28: calc(34 / 28);
+    --text-52: 3.25rem;
+    --line-52: calc(56 / 52);
+
+    /* The text of the editor, whose line height grows with its size */
+    --text-editor: 0.875rem;
+    --line-editor: calc(22 / 14);
+
+    /* Spacing, each named by its size in px at the default root size */
+    --space-2: 0.125rem;
+    --space-4: 0.25rem;
+    --space-8: 0.5rem;
+    --space-12: 0.75rem;
+    --space-16: 1rem;
+    --space-24: 1.5rem;
+    --space-32: 2rem;
+    --space-48: 3rem;
+    --space-64: 4rem;
+    --space-96: 6rem;
+
+    /* Corners and shadows of the levels */
+    --corner-flat: 4px;
+    --corner-control: 6px;
+    --corner-card: 8px;
+    --corner-raised: 10px;
+    --corner-overlay: 12px;
+    --corner-page-block: 12px;
+    --corner-sheet: 10px;
+    --shadow-raised: 0 8px 24px rgb(0 0 0 / 0.35);
+    --shadow-overlay:
+      0 0 0 var(--hairline) var(--ink-750), 0 24px 64px rgb(0 0 0 / 0.55);
+
+    /* Lines */
+    --hairline: 1px;
+    --ring-width: 2px;
+    --ring-offset: 2px;
+    --mark-width: 4px;
+    --box-line: 1.5px;
+    --dash: 1px dashed;
+
+    /* Control sizes */
+    --control-height: 1.75rem;
+    --control-height-large: 2.5rem;
+    --control-height-connect: 2rem;
+    --row-height: 1.625rem;
+    --row-height-list: 1.75rem;
+    --card-height: 5.5rem;
+    --square-size: 2rem;
+    --switch-width: 1.625rem;
+    --switch-height: 1rem;
+    --switch-knob: 0.75rem;
+    --dot-size: 0.5rem;
+    --wait-bar: 2px;
+    --placeholder-bar: 0.75rem;
+
+    /* Icons: Lucide on its 24 grid, drawn at 16 px */
+    --icon-size: 1rem;
+    --icon-stroke: 1.75px;
+
+    /* Places of the window; the inset is the title strip on macOS, set by web/app */
+    --height-title-strip: 1.75rem;
+    --title-inset: 0px;
+    --height-toolbar: 2.5rem;
+    --height-tab-strip: 2.25rem;
+    --height-status-bar: 1.75rem;
+    --width-sidebar: 16.5rem;
+    --width-menu-min: 12rem;
+    --width-find-bar: 28rem;
+    --width-dialog: 26.25rem;
+    --width-dialog-medium: 30rem;
+    --width-dialog-wide: 40rem;
+    --width-settings: 30rem;
+    --width-column: 40rem;
+    --width-connect-column: 30rem;
+    --width-sheet: 65rem;
+    --width-hint-card: 20rem;
+    --width-page-field: 3.5rem;
+    --width-tab-folder: 10rem;
+    --width-tab-name: 15rem;
+    --width-size-field: 8rem;
+    --height-folder-list: 16rem;
+    --band-start: 18.75rem;
+    --band-start-low: 13.75rem;
+    --band-connect: 10rem;
+    --band-settings: 4.5rem;
+
+    /* The bookmark ribbon in its four sizes, and the book drawing */
+    --ribbon-start-width: 1rem;
+    --ribbon-start-height: 3.5rem;
+    --ribbon-connect-width: 0.75rem;
+    --ribbon-connect-height: 2.5rem;
+    --ribbon-settings-width: 0.75rem;
+    --ribbon-settings-height: 1.875rem;
+    --ribbon-tab-width: 0.5rem;
+    --ribbon-tab-height: 0.75rem;
+    --book-width: 10.5rem;
+    --book-height: 7rem;
+
+    /* Fills under the pointer, made from the text color or the button color */
+    --fill-hover: color-mix(in srgb, currentColor 12%, transparent);
+    --main-hover: color-mix(in srgb, var(--iris-600), black 12%);
+    --danger-hover: color-mix(in srgb, var(--red-600), black 12%);
+
+    /* Motion: eased out, 150 to 300 ms, apart from the one celebration */
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --motion-press: 80ms;
+    --motion-quick: 150ms;
+    --motion-ribbon: 180ms;
+    --motion-panel: 200ms;
+    --motion-celebrate: 600ms;
+    --motion-ring: 400ms;
+    --motion-wait: 4s;
+    --fade-duration: var(--motion-quick);
+    --rise: 8px;
+    --grow-from: 0.98;
+    --wait-share: 0.9;
+
+    /* Layers */
+    --layer-raised: 10;
+    --layer-overlay: 20;
+    --layer-dialog: 30;
+    --layer-title-strip: 40;
+  }
+
+  :root[data-title-strip] {
+    --title-inset: var(--height-title-strip);
+  }
+
+  /* Less motion: every slide, growth, and drop becomes a short fade, and the
+     celebration and the waiting bar are left out */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --motion-ribbon: 0ms;
+      --motion-panel: var(--motion-quick);
+      --motion-celebrate: 0ms;
+      --motion-ring: 0ms;
+      --rise: 0px;
+      --grow-from: 1;
+    }
+  }
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--ink-950);
+    color: var(--ink-200);
+    font-family: var(--font-interface);
+    font-size: var(--text-13);
+    line-height: var(--line-13);
+    font-variant-ligatures: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: var(--ring-width) solid var(--iris-400);
+    outline-offset: var(--ring-offset);
+  }
+  ::selection {
+    background: var(--iris-650);
+    color: var(--ink-100);
+  }
+}

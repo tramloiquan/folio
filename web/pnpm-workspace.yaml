@@ -1,0 +1,3 @@
+overrides:
+  "@napi-rs/canvas:optional": "-"
+saveExact: true

@@ -1,0 +1,126 @@
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* An overlay fades in while it grows from 98%; less motion leaves the fade */
+@keyframes grow {
+  from {
+    opacity: 0;
+    transform: scale(var(--grow-from));
+  }
+}
+
+.cover {
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-24);
+  border: 0;
+  background: var(--scrim);
+  color: inherit;
+}
+
+.cover::backdrop {
+  background: none;
+}
+
+.cover[open] {
+  display: grid;
+  justify-items: center;
+  animation: fade var(--motion-panel) var(--ease-out);
+}
+
+.cover[data-placement="center"] {
+  align-items: center;
+}
+
+.cover[data-placement="top"] {
+  align-items: start;
+  padding-top: var(--space-96);
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: min(var(--width-dialog), 100%);
+  max-height: 100%;
+  padding: var(--space-24);
+  overflow: auto;
+  overflow-x: hidden;
+  border-radius: var(--corner-overlay);
+  background: var(--ink-850);
+  box-shadow: var(--shadow-overlay);
+  color: var(--ink-200);
+  animation: grow var(--motion-panel) var(--ease-out);
+}
+
+.panel[data-size="medium"] {
+  width: min(var(--width-dialog-medium), 100%);
+}
+
+.panel[data-size="wide"] {
+  width: min(var(--width-dialog-wide), 100%);
+}
+
+.title {
+  margin: 0;
+  color: var(--ink-100);
+  font-size: var(--text-16);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-16);
+}
+
+.body {
+  font-size: var(--text-14);
+  line-height: var(--line-14);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+}
+
+/* The band head of a panel such as Settings, which reaches the edges of the panel */
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-12);
+  height: var(--band-settings);
+  background: var(--band-overlay);
+  margin: calc(-1 * var(--space-24)) calc(-1 * var(--space-24)) var(--space-8);
+  padding: 0 var(--space-24);
+}
+
+.ribbon {
+  left: var(--space-24);
+}
+
+.headTitle {
+  flex: 1;
+  margin: 0;
+  padding-top: var(--space-8);
+  color: var(--ink-100);
+  font-family: var(--font-heading);
+  font-size: var(--text-22);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-22);
+}
+
+.footNote {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-400);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+  align-self: center;
+}

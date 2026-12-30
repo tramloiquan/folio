@@ -1,0 +1,42 @@
+# Test SSH servers of Folio: a server and a jump host, reachable from this machine only
+name: folio
+
+x-ssh-server: &ssh_server
+  image: folio_test_ssh:2
+  secrets:
+    - test_ssh_password
+  healthcheck:
+    test: ["CMD", "ssh-keyscan", "-T", "3", "127.0.0.1"]
+    interval: 2s
+    timeout: 5s
+    retries: 15
+
+services:
+  server:
+    <<: *ssh_server
+    build: ./ssh_server
+    ports:
+      - "127.0.0.1:${FOLIO_TEST_SSH_PORT:?FOLIO_TEST_SSH_PORT must be set in .env}:22"
+    volumes:
+      - server_host_key:/etc/ssh/keys
+
+  jump_host:
+    <<: *ssh_server
+    pull_policy: never
+    environment:
+      FOLIO_TEST_HAS_UV: "no"
+    depends_on:
+      server:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FOLIO_TEST_SSH_JUMP_PORT:?FOLIO_TEST_SSH_JUMP_PORT must be set in .env}:22"
+    volumes:
+      - jump_host_key:/etc/ssh/keys
+
+secrets:
+  test_ssh_password:
+    environment: FOLIO_TEST_SSH_PASSWORD
+
+volumes:
+  server_host_key:
+  jump_host_key:

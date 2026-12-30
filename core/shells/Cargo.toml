@@ -1,0 +1,20 @@
+[package]
+name = "shells"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+pty-process = { version = "=0.5.4", features = ["async"] }
+rustix = { version = "=1.1.7", features = ["process", "termios"] }
+ssh_connection = { version = "0.1.0", path = "../ssh_connection" }
+thiserror = "=2.0.21"
+tokio = { version = "=1.55.0", features = ["fs", "io-util", "process", "rt", "sync", "time"] }
+tracing = "=0.1.45"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+sysconf = { path = "../sysconf" }
+tempfile = "=3.27.0"
+tokio = { version = "=1.55.0", features = ["macros", "rt-multi-thread"] }

@@ -1,0 +1,1525 @@
+/* The look of the rendered page, shared by the Markdown frame and the browser copy
+   - Every color of an element is a page role, set once for the dark page, once for the light page, and once for print
+   - `data-page` on `.folio-page` picks the mode, so a flip changes colors only and never the text */
+@import "../app/global.css";
+
+/* The page sizes, each named by its size in px at the default root size */
+:root {
+  --page-column: 60rem;
+  --page-margin: min(2.5rem, 8vw);
+  --page-text-42: 2.625rem;
+  --page-line-42: calc(48 / 42);
+  --page-text-28: 1.75rem;
+  --page-line-28: calc(36 / 28);
+  --page-text-21: 1.3125rem;
+  --page-line-21: calc(28 / 21);
+  --page-text-19: 1.1875rem;
+  --page-line-19: calc(30 / 19);
+  --page-text-17: 1.0625rem;
+  --page-line-17: calc(28 / 17);
+  --page-text-15: 0.9375rem;
+  --page-line-15: calc(24 / 15);
+  --page-band-line: 3rem;
+  --page-band-mark: 0.25rem;
+  --page-section-mark: 0.1875rem;
+  --page-contents-width: 14rem;
+  --page-contents-room: calc(
+    var(--page-contents-width) + var(--space-32) + var(--space-16)
+  );
+  --page-contents-panel: 20rem;
+  --page-chevron: 0.375rem;
+  --page-chevron-stroke: 1.5px;
+  --page-box: 1em;
+  --page-sheet-top: var(--space-12);
+  --page-sheet-side: var(--space-12);
+  /* The tick of a done task, in ink-950 on the dark page and paper-50 on the light page */
+  --page-tick-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23111216' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --page-tick-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23FAF8F3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* The roles of the dark page, which every element reads */
+.folio-page {
+  --pg-margin: var(--ink-900);
+  --pg-sheet: var(--ink-900);
+  --pg-heading: var(--ink-100);
+  --pg-body: var(--ink-200);
+  --pg-second: var(--ink-300);
+  --pg-quiet: var(--ink-400);
+  --pg-link: var(--iris-300);
+  --pg-link-hover: var(--iris-200);
+  --pg-bullet: var(--iris-400);
+  --pg-box: var(--ink-400);
+  --pg-tick: var(--page-tick-dark);
+  --pg-rule: var(--ink-700);
+  --pg-selection: var(--iris-650);
+  --pg-band: var(--band-dark);
+  --pg-band-rule: var(--apricot-400);
+  --pg-code-box: var(--ink-950);
+  --pg-code-edge: var(--ink-800);
+  --pg-code-text: var(--code-plain);
+  --pg-inline-code-fill: var(--ink-800);
+  --pg-inline-code: var(--apricot-200);
+  --pg-c-plain: var(--code-plain);
+  --pg-c-operator: var(--code-operator);
+  --pg-c-keyword: var(--code-keyword);
+  --pg-c-control: var(--code-control);
+  --pg-c-function: var(--code-function);
+  --pg-c-type: var(--code-type);
+  --pg-c-variable: var(--code-variable);
+  --pg-c-constant: var(--code-constant);
+  --pg-c-text: var(--code-text);
+  --pg-c-number: var(--code-number);
+  --pg-c-escape: var(--code-escape);
+  --pg-c-regexp: var(--code-regexp);
+  --pg-c-comment: var(--code-comment);
+  --pg-c-tag: var(--code-tag);
+  --pg-c-tag-sign: var(--code-tag-sign);
+  --pg-c-attribute: var(--code-attribute);
+  --pg-c-selector: var(--code-selector);
+  --pg-c-json-key: var(--code-json-key);
+  --pg-c-bare-text: var(--code-bare-text);
+  --pg-c-css-value: var(--code-css-value);
+  --pg-c-strong: var(--code-strong);
+  --pg-c-list-sign: var(--code-list-sign);
+  --pg-c-quote-sign: var(--code-quote-sign);
+  --pg-c-inline-code: var(--code-inline-code);
+  --pg-head-fill: var(--ink-850);
+  --pg-head-text: var(--ink-300);
+  --pg-head-line: var(--ink-600);
+  --pg-row-line: var(--ink-800);
+  --pg-quote-fill: var(--apricot-900);
+  --pg-quote-edge: var(--apricot-400);
+  --pg-quote-text: var(--ink-200);
+  --pg-quote-code: color-mix(in srgb, var(--ink-950) 45%, transparent);
+  --pg-mark-fill: var(--apricot-900);
+  --pg-mark-text: var(--apricot-200);
+  --pg-key-fill: var(--ink-800);
+  --pg-key-edge: var(--ink-600);
+  --pg-missing-fill: var(--ink-800);
+  --pg-missing-edge: var(--ink-600);
+  --pg-missing-text: var(--ink-400);
+  --pg-wait-fill: var(--ink-850);
+  --pg-problem: var(--amber-300);
+  --pg-problem-sign: var(--ink-950);
+  --pg-wrong: var(--red-300);
+  --pg-find-fill: var(--amber-900);
+  --pg-find-edge: var(--amber-300);
+  --pg-find-current: var(--amber-300);
+  --pg-find-current-text: var(--ink-950);
+}
+
+/* The roles of the light page: warm paper with cool dark type, inside a dark margin */
+.folio-page[data-page="light"] {
+  --pg-margin: var(--ink-950);
+  --pg-sheet: var(--paper-100);
+  --pg-heading: var(--type-900);
+  --pg-body: var(--type-800);
+  --pg-second: var(--type-700);
+  --pg-quiet: var(--type-600);
+  --pg-link: var(--iris-700);
+  --pg-link-hover: var(--iris-700);
+  --pg-bullet: var(--iris-600);
+  --pg-box: var(--paper-500);
+  --pg-tick: var(--page-tick-light);
+  --pg-rule: var(--paper-300);
+  --pg-selection: var(--iris-350);
+  --pg-band: var(--band-light);
+  --pg-band-rule: var(--apricot-600);
+  --pg-code-box: var(--paper-200);
+  --pg-code-edge: var(--paper-300);
+  --pg-code-text: var(--code-plain-light);
+  --pg-inline-code-fill: var(--paper-200);
+  --pg-inline-code: var(--apricot-700);
+  --pg-c-plain: var(--code-plain-light);
+  --pg-c-operator: var(--code-operator-light);
+  --pg-c-keyword: var(--code-keyword-light);
+  --pg-c-control: var(--code-control-light);
+  --pg-c-function: var(--code-function-light);
+  --pg-c-type: var(--code-type-light);
+  --pg-c-variable: var(--code-variable-light);
+  --pg-c-constant: var(--code-constant-light);
+  --pg-c-text: var(--code-text-light);
+  --pg-c-number: var(--code-number-light);
+  --pg-c-escape: var(--code-escape-light);
+  --pg-c-regexp: var(--code-regexp-light);
+  --pg-c-comment: var(--code-comment-light);
+  --pg-c-tag: var(--code-tag-light);
+  --pg-c-tag-sign: var(--code-tag-sign-light);
+  --pg-c-attribute: var(--code-attribute-light);
+  --pg-c-selector: var(--code-selector-light);
+  --pg-c-json-key: var(--code-json-key-light);
+  --pg-c-bare-text: var(--code-bare-text-light);
+  --pg-c-css-value: var(--code-css-value-light);
+  --pg-c-strong: var(--code-strong-light);
+  --pg-c-list-sign: var(--code-list-sign-light);
+  --pg-c-quote-sign: var(--code-quote-sign-light);
+  --pg-c-inline-code: var(--code-inline-code-light);
+  --pg-head-fill: var(--paper-200);
+  --pg-head-text: var(--type-900);
+  --pg-head-line: var(--paper-500);
+  --pg-row-line: var(--paper-300);
+  --pg-quote-fill: var(--apricot-50);
+  --pg-quote-edge: var(--apricot-600);
+  --pg-quote-text: var(--type-800);
+  --pg-quote-code: color-mix(in srgb, var(--paper-200) 70%, transparent);
+  --pg-mark-fill: var(--apricot-50);
+  --pg-mark-text: var(--apricot-700);
+  --pg-key-fill: var(--paper-200);
+  --pg-key-edge: var(--paper-500);
+  --pg-missing-fill: var(--paper-200);
+  --pg-missing-edge: var(--paper-500);
+  --pg-missing-text: var(--type-600);
+  --pg-wait-fill: var(--paper-200);
+  --pg-problem: var(--amber-800);
+  --pg-problem-sign: var(--paper-50);
+  --pg-wrong: var(--rose-800);
+  --pg-find-fill: var(--amber-100);
+  --pg-find-edge: var(--amber-800);
+  --pg-find-current: var(--amber-800);
+  --pg-find-current-text: var(--paper-50);
+}
+
+html {
+  background: var(--ink-900);
+  scrollbar-color: var(--ink-600) transparent;
+}
+
+/* The margin around the light sheet */
+html:has(.folio-page[data-page="light"]) {
+  background: var(--ink-950);
+}
+
+/* The colors cross-fade when the switch flips; less motion changes them at once */
+html:has(.folio-page[data-turning]),
+.folio-page[data-turning],
+.folio-page[data-turning] * {
+  transition-property:
+    color, background-color, border-color, outline-color, box-shadow,
+    text-decoration-color, fill, stroke;
+  transition-duration: var(--motion-panel);
+  transition-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.folio-page[data-turning]),
+  .folio-page[data-turning],
+  .folio-page[data-turning] * {
+    transition: none;
+  }
+}
+
+/* Layout: one text column that holds every block, and the full width for the title band */
+.folio-page {
+  --page-side: var(--page-margin);
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--page-side), 1fr)
+    [content-start] min(var(--page-column), 100% - 2 * var(--page-side))
+    [content-end] minmax(var(--page-side), 1fr) [full-end];
+  align-content: start;
+  min-height: 100vh;
+  margin: 0;
+  padding-block: var(--space-48) var(--space-96);
+  background: var(--pg-sheet);
+  color: var(--pg-body);
+  font-family: var(--font-interface);
+  font-size: var(--page-text-17);
+  font-weight: var(--weight-text);
+  line-height: var(--page-line-17);
+  font-variant-ligatures: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+.folio-page:has(> .title-band:first-child) {
+  padding-top: 0;
+}
+
+/* The light page is a sheet with rounded top corners and a paper edge, inside the dark margin
+   - The dark margin comes off the side of the text, so the lines break where they do on the dark page */
+.folio-page[data-page="light"] {
+  --page-side: calc(var(--page-margin) - var(--page-sheet-side));
+  max-width: var(--width-sheet);
+  min-height: calc(100vh - var(--page-sheet-top));
+  margin: var(--page-sheet-top) auto 0;
+  border-radius: var(--corner-sheet) var(--corner-sheet) 0 0;
+  box-shadow: inset 0 0 0 var(--hairline) var(--paper-300);
+  width: calc(100% - 2 * var(--page-sheet-side));
+  overflow: clip;
+}
+
+.folio-page > * {
+  grid-column: content;
+  min-width: 0;
+}
+
+/* The cell layout: a Markdown cell of a notebook is one column as wide as its block, with no page around it */
+.folio-page[data-layout="cell"] {
+  display: block;
+  min-height: 0;
+  padding: 0;
+}
+
+.folio-page ::selection {
+  background: var(--pg-selection);
+  color: var(--pg-heading);
+}
+
+/* Flow: the space above a block; a grid keeps margins apart, so only the top one is used */
+.folio-page * {
+  margin-block: 0;
+}
+
+.folio-page :where(*) + :where(p, ul, ol, dl, details, .task-list, table) {
+  margin-top: var(--space-16);
+}
+
+.folio-page
+  :where(*)
+  + :where(
+    blockquote,
+    .code-box,
+    .table-box,
+    .diagram,
+    .formula-box,
+    .image-figure,
+    .diagram-source,
+    p:has(> img:only-child)
+  ),
+.folio-page
+  :where(
+    blockquote,
+    .code-box,
+    .table-box,
+    .diagram,
+    .formula-box,
+    .image-figure,
+    p:has(> img:only-child)
+  )
+  + :where(*) {
+  margin-top: var(--space-24);
+}
+
+.folio-page :where(*) + :where(hr),
+.folio-page :where(hr) + :where(*) {
+  margin-top: var(--space-48);
+}
+
+/* Title band: a heading 1 that opens the file */
+.title-band {
+  grid-column: full;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding-block: var(--space-64) var(--space-48);
+  background: var(--pg-band);
+}
+
+.title-band > * {
+  grid-column: content;
+}
+
+.title-band > h1::before {
+  content: "";
+  display: block;
+  width: var(--page-band-line);
+  height: var(--page-band-mark);
+  margin-bottom: var(--space-24);
+  border-radius: var(--page-band-mark);
+  background: var(--pg-band-rule);
+}
+
+.folio-page > .title-band + * {
+  margin-top: var(--space-48);
+}
+
+/* Section signs: a small copy of the title rule above each heading of the main section level, which page_contents.ts names on the root */
+.folio-page[data-section-level="1"] > h1::before,
+.folio-page[data-section-level="2"] > h2::before,
+.folio-page[data-section-level="3"] > h3::before,
+.folio-page[data-section-level="4"] > h4::before,
+.folio-page[data-section-level="5"] > h5::before,
+.folio-page[data-section-level="6"] > h6::before {
+  content: "";
+  display: block;
+  width: var(--space-32);
+  height: var(--page-section-mark);
+  margin-bottom: var(--space-12);
+  border-radius: var(--page-section-mark);
+  background: var(--pg-band-rule);
+}
+
+/* Headings: more space above than below, so each belongs to the text under it */
+.folio-page :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--pg-heading);
+  font-weight: var(--weight-strong);
+  text-wrap: balance;
+}
+
+.folio-page :is(h1, h2, h3) {
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+.folio-page h1 {
+  font-size: var(--page-text-42);
+  line-height: var(--page-line-42);
+  letter-spacing: -0.015em;
+}
+
+.folio-page h2 {
+  font-size: var(--page-text-28);
+  line-height: var(--page-line-28);
+}
+
+.folio-page h3 {
+  font-size: var(--page-text-21);
+  line-height: var(--page-line-21);
+}
+
+.folio-page :is(h4, h5, h6) {
+  font-size: var(--page-text-17);
+  line-height: var(--page-line-17);
+}
+
+.folio-page h6 {
+  color: var(--pg-second);
+}
+
+.folio-page :where(*) + h1 {
+  margin-top: var(--space-64);
+}
+
+.folio-page :where(*) + h2 {
+  margin-top: var(--space-48);
+}
+
+.folio-page :where(*) + h3 {
+  margin-top: var(--space-32);
+}
+
+.folio-page :where(*) + :is(h4, h5, h6) {
+  margin-top: var(--space-24);
+}
+
+.folio-page :is(h1, h2) + :where(*) {
+  margin-top: var(--space-16);
+}
+
+.folio-page h3 + :where(*) {
+  margin-top: var(--space-12);
+}
+
+.folio-page :is(h4, h5, h6) + :where(*) {
+  margin-top: var(--space-8);
+}
+
+/* Text */
+.folio-page p {
+  text-wrap: pretty;
+}
+
+/* Justified text: only in a page whose language is known to the page, so the HTML of a notebook output keeps its loose edge
+   - A narrow page, and a deep list on a page not much wider, would get wide holes between the words
+   - Justified lines wrap one by one, since `pretty` ends lines early, which widens the holes
+   - A part that the file aligns itself stays as the file says */
+.folio-page {
+  --page-align: start;
+  --page-wrap: pretty;
+  --page-hyphens: manual;
+}
+
+@media (width >= 30rem) {
+  .folio-page {
+    --page-align: justify;
+    --page-wrap: wrap;
+    --page-hyphens: auto;
+  }
+}
+
+@media (30rem <= width < 36rem) {
+  .folio-page li li li li {
+    --page-align: start;
+    --page-wrap: pretty;
+    --page-hyphens: manual;
+  }
+}
+
+.folio-page[lang] :is(p, li, dd):not([align], [align] *, table *) {
+  text-align: var(--page-align);
+  text-wrap: var(--page-wrap);
+  hyphens: manual;
+}
+
+/* The limit of 8 letters keeps every Vietnamese syllable whole, so a web view that does not know the limit cuts nothing */
+@supports (hyphenate-limit-chars: 8 3 3) {
+  .folio-page[lang] :is(p, li, dd):lang(en):not([align], [align] *, table *) {
+    hyphens: var(--page-hyphens);
+    hyphenate-limit-chars: 8 3 3;
+  }
+}
+
+.folio-page[lang]
+  :is(li, dd)
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .table-box,
+    .code-box,
+    .diagram,
+    .draw-problem,
+    .image-box,
+    figcaption,
+    pre,
+    summary
+  ):not([align], [align] *) {
+  text-align: start;
+  hyphens: manual;
+}
+
+.folio-page :is(code, kbd, samp, .katex, a[lang=""]) {
+  hyphens: manual;
+}
+
+.folio-page a {
+  color: var(--pg-link);
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, var(--pg-link) 60%, transparent);
+}
+
+.folio-page a:hover {
+  color: var(--pg-link-hover);
+  text-decoration-color: currentColor;
+}
+
+.folio-page :is(strong, b) {
+  color: var(--pg-heading);
+  font-weight: var(--weight-strong);
+}
+
+.folio-page :is(del, s) {
+  color: var(--pg-quiet);
+}
+
+.folio-page :is(sub, sup) {
+  line-height: 0;
+}
+
+.folio-page small {
+  color: var(--pg-second);
+  font-size: var(--text-14);
+}
+
+.folio-page abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+.folio-page mark:not(.find-match) {
+  padding-inline: var(--space-2);
+  border-radius: var(--corner-flat);
+  background: var(--pg-mark-fill);
+  color: var(--pg-mark-text);
+}
+
+.folio-page kbd {
+  display: inline-block;
+  padding: 0 var(--space-4);
+  border: var(--hairline) solid var(--pg-key-edge);
+  border-bottom-width: var(--ring-width);
+  border-radius: var(--corner-flat);
+  background: var(--pg-key-fill);
+  color: var(--pg-heading);
+  font-family: var(--font-code);
+  font-size: 0.8em;
+  line-height: var(--line-14);
+}
+
+.folio-page :not(pre) > code {
+  padding: 0.1em var(--space-4);
+  border-radius: var(--corner-flat);
+  background: var(--pg-inline-code-fill);
+  color: var(--pg-inline-code);
+  font-family: var(--font-code);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Lists: iris bullets and numbers, a nested list steps in by 24 px */
+.folio-page :is(ul, ol) {
+  padding-left: var(--space-24);
+}
+
+.folio-page li::marker {
+  color: var(--pg-bullet);
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-page li + li,
+.folio-page li > :is(ul, ol) {
+  margin-top: var(--space-4);
+}
+
+.folio-page li > p + p {
+  margin-top: var(--space-8);
+}
+
+.folio-page dt {
+  color: var(--pg-heading);
+  font-weight: var(--weight-strong);
+}
+
+.folio-page dd {
+  margin-left: var(--space-24);
+}
+
+/* Task lists: a ticked or an empty box that cannot be clicked, which hangs beside the text as a bullet does */
+.folio-page .task-list {
+  padding-left: 0;
+}
+
+.folio-page .task-list > li {
+  margin-left: var(--space-24);
+}
+
+.folio-page li.task {
+  list-style: none;
+}
+
+.folio-page li.task input[type="checkbox"] {
+  appearance: none;
+  display: inline-block;
+  width: var(--page-box);
+  height: var(--page-box);
+  margin: 0 calc(var(--space-24) - var(--page-box)) 0 calc(-1 * var(--space-24));
+  vertical-align: -0.125em;
+  border: var(--box-line) solid var(--pg-box);
+  border-radius: var(--corner-flat);
+  background: transparent;
+  opacity: 1;
+}
+
+.folio-page li.task input[type="checkbox"]:checked {
+  border-color: var(--pg-bullet);
+  background: var(--pg-bullet) var(--pg-tick) center / 100% no-repeat;
+}
+
+.folio-page li.task:has(> p > input:checked, > input:checked) {
+  color: var(--pg-second);
+}
+
+/* Quotes: serif text on apricot, with an apricot edge on the left and rounded corners on the right */
+.folio-page blockquote {
+  margin-inline: 0;
+  padding: var(--space-16) var(--space-24);
+  border-left: var(--mark-width) solid var(--pg-quote-edge);
+  border-radius: 0 var(--corner-raised) var(--corner-raised) 0;
+  background: var(--pg-quote-fill);
+  color: var(--pg-quote-text);
+  font-family: var(--font-heading);
+  font-size: var(--page-text-19);
+  line-height: var(--page-line-19);
+}
+
+.folio-page blockquote blockquote {
+  padding: 0 0 0 var(--space-16);
+  border-radius: 0;
+  background: none;
+}
+
+.folio-page blockquote :not(pre) > code {
+  background: var(--pg-quote-code);
+}
+
+/* Code: a dark box with its language name, which scrolls sideways */
+.folio-page .code-box,
+.folio-page .diagram-source {
+  width: 100%;
+  border: var(--hairline) solid var(--pg-code-edge);
+  border-radius: var(--corner-page-block);
+  background: var(--pg-code-box);
+}
+
+.folio-page .code-lang {
+  padding: var(--space-12) var(--space-24) 0;
+  color: var(--pg-quiet);
+  font-family: var(--font-interface);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+  letter-spacing: 0.04em;
+}
+
+.folio-page pre {
+  margin: 0;
+  padding: var(--space-16) var(--space-24);
+  overflow-x: auto;
+  color: var(--pg-code-text);
+  font-family: var(--font-code);
+  font-size: var(--page-text-15);
+  line-height: var(--page-line-15);
+  tab-size: 4;
+  white-space: pre;
+}
+
+.folio-page .code-lang + pre {
+  padding-top: var(--space-8);
+}
+
+.folio-page pre code {
+  font: inherit;
+}
+
+/* Code colors: one class for each tone of web/code_colors, in the dark or the light set of VS Code */
+.folio-page .ct-plain {
+  color: var(--pg-c-plain);
+}
+
+.folio-page .ct-operator {
+  color: var(--pg-c-operator);
+}
+
+.folio-page .ct-keyword {
+  color: var(--pg-c-keyword);
+}
+
+.folio-page .ct-control {
+  color: var(--pg-c-control);
+}
+
+.folio-page .ct-function {
+  color: var(--pg-c-function);
+}
+
+.folio-page .ct-type {
+  color: var(--pg-c-type);
+}
+
+.folio-page .ct-variable {
+  color: var(--pg-c-variable);
+}
+
+.folio-page .ct-constant {
+  color: var(--pg-c-constant);
+}
+
+.folio-page .ct-text {
+  color: var(--pg-c-text);
+}
+
+.folio-page .ct-number {
+  color: var(--pg-c-number);
+}
+
+.folio-page .ct-escape {
+  color: var(--pg-c-escape);
+}
+
+.folio-page .ct-regexp {
+  color: var(--pg-c-regexp);
+}
+
+.folio-page .ct-comment {
+  color: var(--pg-c-comment);
+}
+
+.folio-page .ct-tag {
+  color: var(--pg-c-tag);
+}
+
+.folio-page .ct-tag-sign {
+  color: var(--pg-c-tag-sign);
+}
+
+.folio-page .ct-attribute {
+  color: var(--pg-c-attribute);
+}
+
+.folio-page .ct-selector {
+  color: var(--pg-c-selector);
+}
+
+.folio-page .ct-json-key {
+  color: var(--pg-c-json-key);
+}
+
+.folio-page .ct-bare-text {
+  color: var(--pg-c-bare-text);
+}
+
+.folio-page .ct-css-value {
+  color: var(--pg-c-css-value);
+}
+
+.folio-page .ct-strong {
+  color: var(--pg-c-strong);
+}
+
+.folio-page .ct-list-sign {
+  color: var(--pg-c-list-sign);
+}
+
+.folio-page .ct-quote-sign {
+  color: var(--pg-c-quote-sign);
+}
+
+.folio-page .ct-inline-code {
+  color: var(--pg-c-inline-code);
+}
+
+/* The name being defined is heavier, since a call has the same color */
+.folio-page
+  :is(
+    .cp-definition,
+    .cp-type-definition,
+    .cp-macro-definition,
+    .cp-heading,
+    .cp-strong
+  ) {
+  font-weight: var(--weight-strong);
+}
+
+.folio-page .cp-emphasis {
+  font-style: italic;
+}
+
+.folio-page .cp-strike {
+  text-decoration: line-through;
+}
+
+.folio-page .cp-address {
+  text-decoration: underline;
+}
+
+/* Tables: a header band, lines between rows only, and digits of equal width; as wide as the table needs, from the left edge of the text */
+.folio-page .table-box {
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.folio-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--page-text-15);
+  line-height: var(--page-line-15);
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-page th {
+  padding: var(--space-12) var(--space-16);
+  border-bottom: var(--ring-width) solid var(--pg-head-line);
+  background: var(--pg-head-fill);
+  color: var(--pg-head-text);
+  font-size: var(--text-14);
+  font-weight: var(--weight-strong);
+  text-align: left;
+}
+
+.folio-page th:first-child {
+  border-top-left-radius: var(--corner-card);
+}
+
+.folio-page th:last-child {
+  border-top-right-radius: var(--corner-card);
+}
+
+.folio-page td {
+  padding: var(--space-12) var(--space-16);
+  border-bottom: var(--hairline) solid var(--pg-row-line);
+  vertical-align: top;
+}
+
+.folio-page tr:last-child > td {
+  border-bottom: 0;
+}
+
+.folio-page :is(th, td).align-center {
+  text-align: center;
+}
+
+.folio-page :is(th, td).align-right {
+  text-align: right;
+}
+
+.folio-page caption {
+  padding-bottom: var(--space-8);
+  color: var(--pg-quiet);
+  font-size: var(--text-14);
+  line-height: var(--line-14);
+  text-align: start;
+}
+
+.folio-page hr {
+  width: 100%;
+  height: 0;
+  margin-inline: 0;
+  border: 0;
+  border-top: var(--hairline) solid var(--pg-rule);
+}
+
+.folio-page details {
+  padding: var(--space-12) var(--space-16);
+  border: var(--hairline) solid var(--pg-rule);
+  border-radius: var(--corner-card);
+}
+
+.folio-page summary {
+  color: var(--pg-heading);
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+}
+
+.folio-page details[open] > summary {
+  margin-bottom: var(--space-8);
+}
+
+/* Images: at the left edge of the text, never larger than their own size or than the text, with rounded corners */
+.folio-page img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--corner-card);
+  vertical-align: middle;
+}
+
+.folio-page p > img:only-child {
+  display: block;
+}
+
+.folio-page .image-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+  margin-inline: 0;
+}
+
+.folio-page figcaption {
+  margin-top: var(--space-8);
+  color: var(--pg-quiet);
+  font-size: var(--text-14);
+  line-height: var(--line-14);
+}
+
+.folio-page .image-box {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 100%;
+  padding: var(--space-12) var(--space-16);
+  border: var(--dash) var(--pg-missing-edge);
+  border-radius: var(--corner-card);
+  background: var(--pg-missing-fill);
+  vertical-align: middle;
+  font-size: var(--text-14);
+  line-height: var(--line-14);
+}
+
+.folio-page .image-box-alt {
+  color: var(--pg-heading);
+  font-weight: var(--weight-strong);
+}
+
+.folio-page .image-box > code {
+  padding: 0;
+  background: none;
+  color: var(--pg-missing-text);
+  font-size: var(--text-12);
+  overflow-wrap: anywhere;
+}
+
+.folio-page .image-box-reason {
+  color: var(--pg-missing-text);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+}
+
+/* Diagrams: drawings in the page colors, at the left edge of the text */
+.folio-page .diagram {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.folio-page .diagram > svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.folio-page .diagram:not([data-drawn], [data-waiting]) {
+  align-items: center;
+  justify-content: center;
+  min-height: 8rem;
+  border-radius: var(--corner-page-block);
+  background: var(--pg-wait-fill);
+  color: transparent;
+  font-size: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.folio-page .diagram:not([data-drawn], [data-waiting])::after {
+  content: "Drawing the diagram…";
+  color: var(--pg-quiet);
+  font-size: var(--text-14);
+  line-height: var(--line-14);
+}
+
+/* While the top of a page is drawn for the first time: a diagram takes its height only once it is drawn, so
+   the text below it comes in then, and no line that is being read moves */
+.folio-page > [data-held] {
+  visibility: hidden;
+}
+
+.folio-page .diagram[data-waiting="last"]:not([data-drawn]) > svg {
+  opacity: 0.6;
+}
+
+/* The light drawing of a dark copy, which only print shows */
+.folio-page .diagram-print {
+  display: none;
+}
+
+.folio-page .diagram-source {
+  margin: 0;
+}
+
+/* Formulas: the size of the text around them; a formula on its own line is centered in the text column, and its number stands in a column of its own at the right edge
+   - The line is a grid of three columns: an empty one, the formula, and the number, whose column is never narrower than the number, so the two never touch
+   - A line too wide for the column wraps after a relation or an operator, where KaTeX splits it, so the number stays on screen and on paper
+   - A part that cannot wrap, such as a wide matrix, scrolls sideways inside its own box, with the number at its end
+   - The box has room above and under the formula, so no letter is cut
+   - The number clips sideways only the 2 px spacer that KaTeX puts after a column of numbers, which would make the line scroll */
+.folio-page .katex {
+  font-size: 1.1em;
+}
+
+.folio-page .formula-box {
+  max-width: 100%;
+}
+
+/* The padding gives the ink of deep letters room, and the margin takes it back, so the line keeps the 24 px of every block */
+.folio-page .katex-display {
+  margin-block: calc(-1 * var(--space-8));
+  margin-inline: 0;
+  padding-block: var(--space-8);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.folio-page .katex-display > .katex > .katex-html {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(min-content, max-content) minmax(
+      max-content,
+      1fr
+    );
+  align-items: baseline;
+}
+
+.folio-page .katex-display > .katex > .katex-html > .formula-body {
+  grid-column: 2;
+  white-space: normal;
+}
+
+.folio-page .katex-display > .katex > .katex-html > .katex-tag {
+  position: static;
+  grid-column: 3;
+  justify-self: end;
+  padding-left: var(--space-24);
+  overflow-x: clip;
+}
+
+.folio-page .formula-source {
+  text-decoration: underline wavy var(--pg-wrong);
+  text-underline-offset: 0.25em;
+}
+
+.folio-page .draw-problem {
+  display: flex;
+  gap: var(--space-8);
+  align-items: baseline;
+  margin-top: var(--space-8);
+  color: var(--pg-problem);
+  font-family: var(--font-interface);
+  font-size: var(--text-14);
+  line-height: var(--line-14);
+}
+
+.folio-page .draw-problem::before {
+  content: "!";
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--text-14);
+  height: var(--text-14);
+  border-radius: 50%;
+  background: var(--pg-problem);
+  color: var(--pg-problem-sign);
+  font-size: var(--text-12);
+  font-weight: var(--weight-strong);
+  line-height: 1;
+}
+
+/* Find: every match, and the current one */
+.folio-page mark.find-match {
+  border-radius: var(--corner-flat);
+  background: var(--pg-find-fill);
+  outline: var(--hairline) solid var(--pg-find-edge);
+  color: inherit;
+}
+
+/* The code colors that fall under 4.5:1 on amber-900 take a nearest step there; amber-100 needs none */
+.folio-page[data-page="dark"] .ct-regexp mark.find-match:not(.find-current) {
+  color: var(--code-regexp-matched);
+}
+
+.folio-page[data-page="dark"] .ct-comment mark.find-match:not(.find-current) {
+  color: var(--code-comment-matched);
+}
+
+.folio-page[data-page="dark"] .ct-tag-sign mark.find-match:not(.find-current) {
+  color: var(--code-tag-sign-matched);
+}
+
+.folio-page[data-page="dark"]
+  .ct-quote-sign
+  mark.find-match:not(.find-current) {
+  color: var(--code-quote-sign-matched);
+}
+
+.folio-page mark.find-current {
+  background: var(--pg-find-current);
+  color: var(--pg-find-current-text);
+}
+
+/* Contents: a quiet column beside the page when there is room, or a panel over it; both stand on the dark of the window in either page mode
+   - Only the screen shows them, so paper leaves them out
+   - The fold is the panel of the browser copy, which a click opens with no script */
+.page-contents,
+.contents-fold {
+  display: none;
+}
+
+@media screen {
+  .page-contents[data-open]:not([hidden]) {
+    display: block;
+    position: fixed;
+    top: var(--space-8);
+    right: var(--space-8);
+    z-index: 2;
+    width: min(var(--page-contents-panel), 100vw - 2 * var(--space-8));
+    max-height: calc(100vh - 2 * var(--space-8));
+    overflow-y: auto;
+    padding: var(--space-16);
+    border: var(--hairline) solid var(--ink-700);
+    border-radius: var(--corner-raised);
+    background: var(--ink-850);
+    box-shadow: var(--shadow-overlay);
+  }
+
+  .contents-fold {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    position: fixed;
+    top: var(--space-8);
+    right: var(--space-8);
+    z-index: 2;
+    width: min(var(--page-contents-panel), 100vw - 2 * var(--space-8));
+    font-family: var(--font-interface);
+  }
+
+  .contents-fold > summary {
+    padding: var(--space-4) var(--space-12);
+    border: var(--hairline) solid var(--ink-700);
+    border-radius: var(--corner-control);
+    background: var(--ink-850);
+    color: var(--ink-300);
+    font-size: var(--text-13);
+    font-weight: var(--weight-strong);
+    line-height: var(--line-13);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .contents-fold > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .contents-fold[open] > .contents-panel {
+    align-self: stretch;
+    max-height: calc(100vh - 4 * var(--space-16));
+    margin-top: var(--space-8);
+    overflow-y: auto;
+    padding: var(--space-16);
+    border: var(--hairline) solid var(--ink-700);
+    border-radius: var(--corner-raised);
+    background: var(--ink-850);
+    box-shadow: var(--shadow-overlay);
+  }
+}
+
+/* An open panel keeps its look: in the frame of a notebook's contents, the page can be this wide with no room beside the cells */
+@media screen and (width >= 62rem) {
+  body:has(> .page-contents[data-side]:not([data-open], [hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--page-contents-room);
+    align-items: start;
+  }
+
+  .page-contents[data-side]:not([data-open], [hidden]) {
+    display: block;
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: var(--space-48) var(--space-16) var(--space-48) var(--space-32);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .page-contents[data-side]:not([data-open], [hidden]) ~ .contents-fold {
+    display: none;
+  }
+}
+
+.page-contents,
+.contents-fold {
+  color: var(--ink-300);
+  font-family: var(--font-interface);
+  -webkit-font-smoothing: antialiased;
+}
+
+.contents-head {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-24);
+  margin-bottom: var(--space-4);
+}
+
+.contents-label {
+  margin: 0 0 0 var(--space-12);
+  color: var(--ink-400);
+  font-size: var(--text-12);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-12);
+  letter-spacing: 0.04em;
+}
+
+.contents-list,
+.contents-sub {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The chevron shares the line of its entry, and the headings under it take the next one */
+.contents-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  --contents-depth: 0;
+}
+
+.contents-list li[data-depth="1"] {
+  --contents-depth: 1;
+}
+
+.contents-list li[data-depth="2"] {
+  --contents-depth: 2;
+}
+
+.contents-list li[data-depth="3"] {
+  --contents-depth: 3;
+}
+
+.contents-list li[data-depth="4"] {
+  --contents-depth: 4;
+}
+
+.contents-list li[data-depth="5"] {
+  --contents-depth: 5;
+}
+
+.contents-entry {
+  grid-area: 1 / 1;
+  display: block;
+  padding: var(--space-4) 0 var(--space-4)
+    calc((var(--contents-depth) + 1) * var(--space-12));
+  border-left: var(--ring-width) solid transparent;
+  color: var(--ink-300);
+  font-size: var(--text-14);
+  line-height: var(--line-14);
+  text-decoration: none;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.contents-entry:hover,
+.contents-entry[aria-current] {
+  color: var(--ink-100);
+}
+
+/* A chevron and the button for all: small drawn lines in a box that is easy to hit */
+.contents-toggle,
+.contents-all {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: var(--space-24);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner-control);
+  background: none;
+  color: var(--ink-400);
+  cursor: pointer;
+}
+
+.contents-toggle:hover,
+.contents-all:hover {
+  color: var(--ink-100);
+}
+
+.contents-toggle {
+  grid-area: 1 / 1;
+  z-index: 1;
+  justify-self: start;
+  align-self: start;
+  height: calc(var(--text-14) * var(--line-14) + 2 * var(--space-4));
+  margin-left: calc(
+    var(--ring-width) + (var(--contents-depth) - 1) * var(--space-12)
+  );
+}
+
+/* An entry with no indent has its chevron left of the bar of the mark, inside the padding of the list */
+.contents-list > li > .contents-toggle {
+  margin-left: calc(-1 * (var(--space-16) + var(--space-4)));
+}
+
+.contents-all {
+  height: var(--space-24);
+  margin-left: auto;
+  gap: var(--space-2);
+}
+
+.contents-all[hidden] {
+  display: none;
+}
+
+.contents-toggle::before,
+.contents-all::before,
+.contents-all::after {
+  content: "";
+  width: var(--page-chevron);
+  height: var(--page-chevron);
+  border: solid currentcolor;
+  border-width: 0 var(--page-chevron-stroke) var(--page-chevron-stroke) 0;
+}
+
+/* Right while closed, down while open */
+.contents-toggle::before {
+  transform: rotate(-45deg);
+}
+
+.contents-toggle[aria-expanded="true"]::before,
+.contents-toggle:has(input:checked)::before {
+  transform: rotate(45deg);
+}
+
+/* The two arrows point apart to open all, and together to close */
+.contents-all::before,
+.contents-all::after {
+  transform: rotate(45deg);
+}
+
+.contents-all::before,
+.contents-all[data-open-all]::after {
+  border-width: var(--page-chevron-stroke) 0 0 var(--page-chevron-stroke);
+}
+
+.contents-all[data-open-all]::before {
+  border-width: 0 var(--page-chevron-stroke) var(--page-chevron-stroke) 0;
+}
+
+/* Pointing together, the tips need room, or the two arrows read as a cross */
+.contents-all[data-open-all] {
+  gap: var(--space-8);
+}
+
+/* The checkboxes of the browser copy, which open and close with no script */
+.contents-toggle > input,
+.contents-all > input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.contents-toggle:has(input:focus-visible),
+.contents-all:has(input:focus-visible) {
+  outline: var(--ring-width) solid var(--iris-400);
+}
+
+.contents-entry[aria-expanded="false"] ~ .contents-sub > li[data-deep],
+.contents-list
+  li:has(> .contents-toggle input:not(:checked))
+  > .contents-sub
+  > li[data-deep],
+.contents-head > .contents-close,
+.contents-form .contents-unfolded,
+.contents-form:has(.contents-all-box:checked) .contents-folded,
+.contents-form:has(.contents-all-box:checked) .contents-head > .contents-open {
+  display: none;
+}
+
+.contents-form:has(.contents-all-box:checked) .contents-head > .contents-close {
+  display: grid;
+}
+
+.contents-form:has(.contents-all-box:checked) .contents-unfolded {
+  display: block;
+}
+
+.contents-entry[aria-current] {
+  border-left-color: var(--apricot-400);
+}
+
+.contents-entry:focus-visible {
+  outline: var(--ring-width) solid var(--iris-400);
+  outline-offset: calc(-1 * var(--ring-width));
+  border-radius: var(--corner-flat);
+}
+
+.contents-entry code {
+  padding: 0 var(--space-2);
+  border-radius: var(--corner-flat);
+  background: var(--ink-800);
+  color: var(--apricot-200);
+  font-family: var(--font-code);
+  font-size: 0.875em;
+}
+
+.contents-entry .katex {
+  font-size: 1em;
+}
+
+/* Print is always light: white paper, the light colors, no band fill, no dark margin, and light diagrams
+   - The text has half an inch on each side; half of it lies inside the page, so a formula part that cannot wrap has room to run on */
+@page {
+  margin: 0.5in 0.25in;
+}
+
+@media print {
+  html,
+  html:has(.folio-page[data-page="light"]) {
+    background: var(--white);
+  }
+
+  .folio-page,
+  .folio-page[data-page="light"] {
+    --pg-margin: var(--white);
+    --pg-sheet: var(--white);
+    --pg-heading: var(--type-900);
+    --pg-body: var(--type-800);
+    --pg-second: var(--type-700);
+    --pg-quiet: var(--type-600);
+    --pg-link: var(--iris-700);
+    --pg-link-hover: var(--iris-700);
+    --pg-bullet: var(--iris-600);
+    --pg-box: var(--paper-500);
+    --pg-tick: var(--page-tick-light);
+    --pg-rule: var(--paper-300);
+    --pg-band: none;
+    --pg-band-rule: var(--apricot-600);
+    --pg-code-box: var(--paper-200);
+    --pg-code-edge: var(--paper-300);
+    --pg-code-text: var(--code-plain-light);
+    --pg-inline-code-fill: var(--paper-200);
+    --pg-inline-code: var(--apricot-700);
+    --pg-c-plain: var(--code-plain-light);
+    --pg-c-operator: var(--code-operator-light);
+    --pg-c-keyword: var(--code-keyword-light);
+    --pg-c-control: var(--code-control-light);
+    --pg-c-function: var(--code-function-light);
+    --pg-c-type: var(--code-type-light);
+    --pg-c-variable: var(--code-variable-light);
+    --pg-c-constant: var(--code-constant-light);
+    --pg-c-text: var(--code-text-light);
+    --pg-c-number: var(--code-number-light);
+    --pg-c-escape: var(--code-escape-light);
+    --pg-c-regexp: var(--code-regexp-light);
+    --pg-c-comment: var(--code-comment-light);
+    --pg-c-tag: var(--code-tag-light);
+    --pg-c-tag-sign: var(--code-tag-sign-light);
+    --pg-c-attribute: var(--code-attribute-light);
+    --pg-c-selector: var(--code-selector-light);
+    --pg-c-json-key: var(--code-json-key-light);
+    --pg-c-bare-text: var(--code-bare-text-light);
+    --pg-c-css-value: var(--code-css-value-light);
+    --pg-c-strong: var(--code-strong-light);
+    --pg-c-list-sign: var(--code-list-sign-light);
+    --pg-c-quote-sign: var(--code-quote-sign-light);
+    --pg-c-inline-code: var(--code-inline-code-light);
+    --pg-head-fill: var(--paper-200);
+    --pg-head-text: var(--type-900);
+    --pg-head-line: var(--paper-500);
+    --pg-row-line: var(--paper-300);
+    --pg-quote-fill: var(--apricot-50);
+    --pg-quote-edge: var(--apricot-600);
+    --pg-quote-text: var(--type-800);
+    --pg-mark-fill: var(--apricot-50);
+    --pg-mark-text: var(--apricot-700);
+    --pg-key-fill: var(--paper-200);
+    --pg-key-edge: var(--paper-500);
+    --pg-missing-fill: var(--paper-200);
+    --pg-missing-edge: var(--paper-500);
+    --pg-missing-text: var(--type-600);
+    --pg-problem: var(--amber-800);
+    --pg-problem-sign: var(--paper-50);
+    --pg-wrong: var(--rose-800);
+    --page-side: 0.25in;
+
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Paper cannot scroll, so a formula part that cannot wrap runs on into the side margin */
+  .folio-page .katex-display {
+    overflow: visible;
+  }
+
+  .folio-page .diagram:has(> .diagram-print) > :not(.diagram-print) {
+    display: none;
+  }
+
+  /* As wide as the text, so a wide drawing does not shrink to the width a picture has by itself */
+  .folio-page .diagram-print {
+    display: block;
+    width: 100%;
+  }
+
+  .folio-page .diagram-print > svg {
+    max-width: 100%;
+    height: auto;
+  }
+}

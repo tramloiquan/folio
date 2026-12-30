@@ -1,0 +1,9 @@
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.field {
+  width: var(--width-size-field);
+}

@@ -1,0 +1,624 @@
+/* The look of a Mermaid diagram
+   - diagram_paint.ts marks each part with the hue of its meaning, data-hue, and writes the colors of the page mode on the drawing itself
+   - A rule needs !important, since Mermaid's own rules hold the id of the drawing; a color that the file sets, by style, classDef, or linkStyle, is !important with that id or on the element, so it still wins */
+.diagram svg[data-kind] {
+  --dg-fill: var(--dg-iris-fill);
+  --dg-line: var(--dg-iris-line);
+  --dg-tint: var(--dg-iris-tint);
+  --dg-title: var(--dg-iris-title);
+  --dg-ground: var(--dg-page);
+}
+
+.diagram svg [data-hue="iris"] {
+  --dg-fill: var(--dg-iris-fill);
+  --dg-line: var(--dg-iris-line);
+  --dg-tint: var(--dg-iris-tint);
+  --dg-title: var(--dg-iris-title);
+}
+
+.diagram svg [data-hue="green"] {
+  --dg-fill: var(--dg-green-fill);
+  --dg-line: var(--dg-green-line);
+  --dg-tint: var(--dg-green-tint);
+  --dg-title: var(--dg-green-title);
+}
+
+.diagram svg [data-hue="rose"] {
+  --dg-fill: var(--dg-rose-fill);
+  --dg-line: var(--dg-rose-line);
+  --dg-tint: var(--dg-rose-tint);
+  --dg-title: var(--dg-rose-title);
+}
+
+.diagram svg [data-hue="amber"] {
+  --dg-fill: var(--dg-amber-fill);
+  --dg-line: var(--dg-amber-line);
+  --dg-tint: var(--dg-amber-tint);
+  --dg-title: var(--dg-amber-title);
+}
+
+.diagram svg [data-hue="sky"] {
+  --dg-fill: var(--dg-sky-fill);
+  --dg-line: var(--dg-sky-line);
+  --dg-tint: var(--dg-sky-tint);
+  --dg-title: var(--dg-sky-title);
+}
+
+.diagram svg [data-hue="apricot"] {
+  --dg-fill: var(--dg-apricot-fill);
+  --dg-line: var(--dg-apricot-line);
+  --dg-tint: var(--dg-apricot-tint);
+  --dg-title: var(--dg-apricot-title);
+}
+
+.diagram svg [data-hue="quiet"] {
+  --dg-fill: var(--dg-quiet);
+  --dg-line: var(--dg-quiet-line);
+  --dg-tint: var(--dg-quiet);
+  --dg-title: var(--dg-words);
+  --dg-text: var(--dg-words);
+}
+
+/* Every kind: the typeface of the page, and no shadow */
+.diagram svg[data-kind] :is(text, tspan) {
+  font-family: "Inter", system-ui, sans-serif !important;
+}
+
+.diagram svg[data-kind] :is(g, rect, path, polygon, circle, ellipse) {
+  filter: none !important;
+}
+
+.diagram svg .html-words {
+  font-size: 14px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--dg-text) !important;
+}
+
+/* Boxes of a graph: a filled shape and a stronger outline of the same hue; Mermaid draws some forms as two paths, one for each */
+.diagram
+  svg
+  [data-part="box"]
+  > :is(rect, circle, ellipse, polygon, path).label-container,
+.diagram
+  svg
+  [data-part="box"]
+  > .label-container
+  > :is(rect, circle, ellipse, polygon),
+.diagram svg [data-part="box"] > :is(rect, polygon, path):not([class]) {
+  fill: var(--dg-fill) !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 1.75px !important;
+  stroke-linejoin: round;
+}
+
+.diagram svg [data-part="box"] > g:not(.label) path[stroke="none"] {
+  fill: var(--dg-fill) !important;
+}
+
+.diagram svg [data-part="box"] > g:not(.label) path[fill="none"] {
+  stroke: var(--dg-line) !important;
+  stroke-width: 1.75px !important;
+  stroke-linejoin: round;
+}
+
+.diagram svg [data-part="box"] > rect.label-container {
+  rx: 8px;
+  ry: 8px;
+}
+
+.diagram svg [data-part="box"] :is(text, tspan) {
+  fill: var(--dg-text) !important;
+}
+
+.diagram svg [data-part="box"] > g > path.rounded {
+  fill: var(--dg-fill) !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 1.75px !important;
+}
+
+/* Groups: a soft ground, and a title of their hue that stands over the lines */
+.diagram svg [data-part="group"] > rect,
+.diagram svg [data-part="group"] > g > rect.outer {
+  fill: var(--dg-tint) !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 1.25px !important;
+  rx: 12px;
+  ry: 12px;
+}
+
+.diagram svg [data-part="group"] > rect.inner {
+  fill: none !important;
+  stroke: none !important;
+}
+
+.diagram
+  svg
+  :is([data-part="title"], [data-part="group"] > .cluster-label)
+  :is(text, tspan) {
+  fill: var(--dg-title) !important;
+  font-weight: 600;
+}
+
+.diagram svg [data-part="title"] text {
+  paint-order: stroke;
+  stroke: var(--dg-tint);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+/* Lines between boxes, and the words on them */
+.diagram svg :is(.edgePaths, .edges) .edge-thickness-normal {
+  stroke-width: 1.75px !important;
+}
+
+.diagram svg :is(.edgePaths, .edges) .edge-thickness-thick {
+  stroke-width: 3.5px !important;
+}
+
+.diagram svg .edgeLabel .label rect.background {
+  fill: var(--dg-page) !important;
+  opacity: 1 !important;
+  stroke: var(--dg-page) !important;
+  stroke-width: 6px !important;
+  stroke-linejoin: round;
+}
+
+.diagram svg .edgeLabel :is(text, tspan) {
+  fill: var(--dg-words);
+}
+
+/* A bracket of a line in a table diagram, whose circle stands on the page */
+.diagram svg[data-kind="er"] marker circle {
+  fill: var(--dg-page) !important;
+}
+
+/* A table: its head has the fill of its hue, and its rows the soft ground */
+.diagram
+  svg
+  [data-part="box"]
+  > g:is(.row-rect-odd, .row-rect-even)
+  > path:is([stroke="none"], .rounded) {
+  fill: var(--dg-tint) !important;
+}
+
+/* A state: the start is a full dot, and a note has no frame around it */
+.diagram svg [data-part="box"] > circle.state-start,
+.diagram svg [data-part="box"] > .outer-path > g path[stroke="none"] {
+  fill: var(--dg-line) !important;
+  stroke: var(--dg-line) !important;
+}
+
+.diagram svg [data-part="group"][data-hue="quiet"] > rect {
+  fill: none !important;
+  stroke: none !important;
+}
+
+.diagram svg :is(.fork-join, .forkJoin) {
+  fill: var(--dg-wire) !important;
+  stroke: var(--dg-wire) !important;
+}
+
+/* Sequence: a hue for each person, on the box, the line of life, and the bar of activity */
+.diagram svg [data-part="person"] rect.actor {
+  fill: var(--dg-fill) !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 1.75px !important;
+  rx: 8px;
+  ry: 8px;
+}
+
+.diagram svg [data-part="person"] :is(text, tspan) {
+  fill: var(--dg-text) !important;
+}
+
+.diagram
+  svg
+  [data-part="person"]:is(.actor-man)
+  :is(line, circle, path, ellipse),
+.diagram svg [data-part="person"] .actor-man :is(line, circle, path, ellipse) {
+  fill: var(--dg-fill) !important;
+  stroke: var(--dg-line) !important;
+}
+
+.diagram svg line.actor-line[data-hue] {
+  stroke: var(--dg-line) !important;
+  stroke-width: 1.25px !important;
+}
+
+.diagram svg rect[class^="activation"][data-hue] {
+  fill: var(--dg-fill) !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 1.5px !important;
+  rx: 2px;
+}
+
+.diagram svg :is(.messageLine0, .messageLine1) {
+  stroke-width: 1.75px !important;
+}
+
+.diagram svg :is(.messageText, .loopText, .sectionTitle) {
+  paint-order: stroke;
+  stroke: var(--dg-ground) !important;
+  stroke-width: 6px !important;
+  stroke-linejoin: round;
+}
+
+.diagram svg .loopLine {
+  stroke-width: 1.5px !important;
+  stroke-dasharray: 4 4 !important;
+}
+
+.diagram svg rect.note {
+  rx: 4px;
+  ry: 4px;
+}
+
+.diagram svg .line-case {
+  stroke: var(--dg-page) !important;
+  stroke-width: 5px !important;
+  stroke-dasharray: none !important;
+}
+
+/* Mind map and timeline: a branch or a section has one hue, down to its last leaf */
+.diagram
+  svg:is([data-kind="mindmap"], [data-kind="timeline"])
+  :is(.mindmap-node, .timeline-node)[data-hue]
+  :is(rect, circle, polygon, path).node-bkg,
+.diagram svg[data-kind="mindmap"] .mindmap-node[data-hue] .label-container {
+  fill: var(--dg-fill) !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 1.5px !important;
+}
+
+.diagram
+  svg:is([data-kind="mindmap"], [data-kind="timeline"])
+  [data-hue]
+  > line,
+.diagram
+  svg:is([data-kind="mindmap"], [data-kind="timeline"])
+  [data-hue]
+  > g
+  > line {
+  stroke: var(--dg-line) !important;
+  stroke-width: 2px !important;
+}
+
+.diagram
+  svg[data-kind="mindmap"]
+  .mindmap-node.section-root[data-hue]
+  .label-container {
+  fill: var(--dg-line) !important;
+}
+
+.diagram svg[data-kind="mindmap"] .section-root :is(text, tspan) {
+  fill: var(--dg-letter) !important;
+  font-weight: 600;
+}
+
+.diagram svg[data-kind="mindmap"] .edge[data-hue] {
+  stroke: var(--dg-line) !important;
+  stroke-width: 2.5px !important;
+}
+
+.diagram svg[data-kind="mindmap"] .edge.edge-depth-1 {
+  stroke-width: 4px !important;
+}
+
+.diagram svg[data-kind="timeline"] .lineWrapper line {
+  stroke: var(--dg-wire) !important;
+}
+
+/* Journey: a hue for each section, and a numbered dot for each person */
+.diagram svg[data-kind="journey"] rect[data-hue] {
+  fill: var(--dg-fill) !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 1.5px !important;
+  rx: 8px;
+  ry: 8px;
+}
+
+.diagram svg[data-kind="journey"] rect.task[data-hue] {
+  fill: var(--dg-tint) !important;
+}
+
+.diagram svg[data-kind="journey"] .task-line {
+  stroke: var(--dg-quiet-line) !important;
+}
+
+.diagram svg[data-kind="journey"] circle[class^="actor-"] {
+  r: 9px;
+  fill: var(--dg-words) !important;
+  stroke: var(--dg-page) !important;
+  stroke-width: 1.5px;
+}
+
+.diagram svg .person-number {
+  fill: var(--dg-page) !important;
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.diagram svg[data-kind="journey"] .face {
+  stroke: var(--dg-amber-line) !important;
+}
+
+.diagram svg[data-kind="journey"] .face + g :is(circle, path, line),
+.diagram svg[data-kind="journey"] .mouth {
+  stroke: var(--dg-text) !important;
+}
+
+.diagram svg[data-kind="journey"] .face + g circle {
+  fill: var(--dg-text) !important;
+}
+
+/* Gantt: a hue for each section; the state of a task is a fill, an outline, or a dash */
+.diagram svg[data-kind="gantt"] .section[data-hue] {
+  fill: var(--dg-tint) !important;
+  opacity: 1 !important;
+}
+
+.diagram svg[data-kind="gantt"] .sectionTitle[data-hue] {
+  fill: var(--dg-title) !important;
+  stroke: none !important;
+  font-weight: 600;
+}
+
+.diagram svg[data-kind="gantt"] .grid .tick line {
+  stroke: var(--dg-grid) !important;
+}
+
+.diagram svg[data-kind="gantt"] rect.task[data-hue] {
+  fill: var(--dg-fill) !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 1.75px !important;
+  shape-rendering: auto;
+  rx: 5px;
+  ry: 5px;
+}
+
+.diagram svg[data-kind="gantt"] rect.task:is([class*="done"]) {
+  fill: var(--dg-tint) !important;
+  stroke-dasharray: 5 3;
+}
+
+.diagram svg[data-kind="gantt"] rect.task:is([class*="active"], .milestone) {
+  fill: var(--dg-line) !important;
+}
+
+.diagram svg[data-kind="gantt"] rect.task:is([class*="crit"], [class*="Crit"]) {
+  stroke: var(--dg-alarm) !important;
+  stroke-width: 3px !important;
+}
+
+/* Git: a hue for each branch */
+.diagram svg[data-kind="gitGraph"] .arrow {
+  stroke-width: 6px !important;
+}
+
+.diagram svg[data-kind="gitGraph"] .commit-label-bkg {
+  opacity: 1 !important;
+}
+
+.diagram svg[data-kind="gitGraph"] .branch-label[data-hue] :is(text, tspan) {
+  font-weight: 600;
+}
+
+/* Bars, streams, curves, sets, and fields */
+.diagram svg[data-kind="xychart"] [class^="bar-plot"][data-hue] rect {
+  fill: var(--dg-fill) !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 1.5px !important;
+}
+
+.diagram svg[data-kind="xychart"] [class^="line-plot"][data-hue] path {
+  stroke: var(--dg-line) !important;
+  stroke-width: 3px !important;
+  stroke-linejoin: round;
+}
+
+.diagram svg[data-kind="sankey"] rect[data-hue] {
+  fill: var(--dg-line) !important;
+}
+
+.diagram svg[data-kind="sankey"] .link {
+  mix-blend-mode: normal !important;
+}
+
+.diagram svg[data-kind="sankey"] .link path[data-hue] {
+  stroke: var(--dg-line) !important;
+  stroke-opacity: 0.35;
+}
+
+.diagram svg[data-kind="sankey"] .node-labels text {
+  fill: var(--dg-text) !important;
+  paint-order: stroke;
+  stroke: var(--dg-page);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.diagram svg[data-kind="radar"] :is(path, rect)[data-hue] {
+  fill: var(--dg-line) !important;
+  fill-opacity: 0.2 !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 2.5px !important;
+}
+
+.diagram svg[data-kind="radar"] path.radarCurve-1 {
+  stroke-dasharray: 8 4;
+}
+
+.diagram svg[data-kind="radar"] path.radarCurve-2 {
+  stroke-dasharray: 2 4;
+}
+
+.diagram svg[data-kind="radar"] text {
+  fill: var(--dg-words) !important;
+}
+
+.diagram svg[data-kind="venn"] [data-hue] path {
+  fill: var(--dg-line) !important;
+  fill-opacity: 0.22 !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 2.5px !important;
+}
+
+.diagram svg[data-kind="venn"] :is(text, tspan) {
+  fill: var(--dg-text) !important;
+}
+
+.diagram
+  svg:is([data-kind="packet"], [data-kind="ishikawa"])
+  :is(rect[data-hue], [data-hue] rect) {
+  fill: var(--dg-fill) !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 1.5px !important;
+  rx: 5px;
+}
+
+.diagram svg[data-kind="treemap"] .treemapLeaf {
+  fill-opacity: 1 !important;
+  stroke-opacity: 1 !important;
+  stroke-width: 1.25px !important;
+}
+
+.diagram svg[data-kind="treemap"] .treemapLeaf[fill="transparent"] {
+  fill: var(--dg-quiet) !important;
+  stroke: var(--dg-quiet-line) !important;
+}
+
+.diagram svg[data-kind="treemap"] :is(text, tspan) {
+  fill: var(--dg-text) !important;
+}
+
+/* Architecture: a service is a white drawing on a square of its hue */
+.diagram svg[data-kind="architecture"] rect[data-hue] {
+  fill: var(--dg-tint) !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 1.5px !important;
+  stroke-dasharray: 6 5;
+  rx: 12px;
+}
+
+.diagram
+  svg[data-kind="architecture"]
+  .architecture-service[data-hue]
+  svg
+  rect[style*="stroke-width: 0"] {
+  fill: var(--dg-fill) !important;
+  stroke: var(--dg-line) !important;
+  stroke-width: 2px !important;
+}
+
+.diagram
+  svg[data-kind="architecture"]
+  .architecture-groups
+  svg
+  rect[style*="stroke-width: 0"] {
+  fill: none !important;
+}
+
+.diagram
+  svg[data-kind="architecture"]
+  .architecture-groups
+  svg
+  :is(path, circle, rect):not([style*="stroke-width: 0"]) {
+  stroke: var(--dg-words) !important;
+}
+
+.diagram
+  svg[data-kind="architecture"]
+  .architecture-service
+  svg
+  :is(path, line, circle, ellipse, rect):not([style*="stroke-width: 0"]) {
+  stroke: var(--dg-text) !important;
+}
+
+.diagram
+  svg[data-kind="architecture"]
+  .architecture-service
+  svg
+  :is([style*="fill: #fff"], [style*="fill: rgb(255"]) {
+  fill: var(--dg-text) !important;
+}
+
+.diagram svg[data-kind="architecture"] text {
+  paint-order: stroke;
+  stroke: var(--dg-tint);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* C4: the lines and words between the parts, which Mermaid draws in one dark gray */
+.diagram
+  svg[data-kind="c4"]
+  text:is([fill="#444444"], :not([fill], .c4-shape text)) {
+  fill: var(--dg-words) !important;
+  paint-order: stroke;
+  stroke: var(--dg-page);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.diagram svg[data-kind="c4"] :is(line, path)[stroke="#444444"] {
+  stroke: var(--dg-wire) !important;
+  stroke-width: 1.75px !important;
+}
+
+.diagram svg[data-kind="c4"] rect[stroke="#444444"] {
+  stroke: var(--dg-quiet-line) !important;
+  rx: 12px;
+}
+
+.diagram svg[data-kind="c4"] marker path {
+  stroke: var(--dg-wire) !important;
+  fill: var(--dg-wire) !important;
+}
+
+/* The rare kinds that write a fixed dark or light color */
+.diagram svg[data-kind="wardley"] text[fill="#000"] {
+  fill: var(--dg-text) !important;
+}
+
+.diagram svg[data-kind="wardley"] line[stroke="#000"] {
+  stroke: var(--dg-grid) !important;
+}
+
+.diagram svg[data-kind="cynefin"] .cynefinDomain {
+  fill-opacity: 1 !important;
+}
+
+.diagram svg[data-kind="cynefin"] .cynefinItem {
+  fill: var(--dg-page) !important;
+}
+
+.diagram svg[data-kind^="railroad"] .railroad-terminal rect {
+  fill: var(--dg-green-fill) !important;
+  stroke: var(--dg-green-line) !important;
+}
+
+.diagram svg[data-kind^="railroad"] .railroad-nonterminal rect {
+  fill: var(--dg-iris-fill) !important;
+  stroke: var(--dg-iris-line) !important;
+}
+
+.diagram
+  svg[data-kind^="railroad"]
+  :is(.railroad-terminal, .railroad-nonterminal)
+  text {
+  fill: var(--dg-text) !important;
+}
+
+.diagram svg[data-kind^="railroad"] .railroad-line {
+  stroke: var(--dg-wire) !important;
+}
+
+/* Paper is white, and so is the ground behind the words on a line; the colors stand on the drawing itself, so this needs !important too */
+@media print {
+  .diagram svg[data-kind] {
+    --dg-page: #ffffff !important;
+  }
+}

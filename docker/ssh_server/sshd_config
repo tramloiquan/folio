@@ -1,0 +1,12 @@
+# Settings of the test SSH servers; only the test account may log in
+Port 22
+HostKey /etc/ssh/keys/ssh_host_ed25519_key
+AllowUsers folio
+PermitRootLogin no
+PasswordAuthentication yes
+PubkeyAuthentication yes
+KbdInteractiveAuthentication no
+UsePAM yes
+# the jump host passes a connection on to the server
+AllowTcpForwarding yes
+Subsystem sftp /usr/lib/openssh/sftp-server

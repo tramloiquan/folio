@@ -1,0 +1,93 @@
+/* The folder cover: the band of the title page in small, at the top of the sidebar */
+.cover {
+  flex: none;
+  margin: var(--space-8);
+  margin-top: calc(var(--title-inset) + var(--space-4));
+  padding: var(--space-12) var(--space-16);
+  overflow: hidden;
+  border-radius: var(--corner-card);
+  animation: cover-sweep var(--motion-celebrate) var(--ease-out) both;
+}
+
+/* The main success: the gradient sweeps in from the left, once */
+@keyframes cover-sweep {
+  from {
+    background-position: -100% 0;
+    background-size: 200% 100%;
+  }
+
+  to {
+    background-position: 0 0;
+    background-size: 100% 100%;
+  }
+}
+
+.name {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-100);
+  font-family: var(--font-heading);
+  font-size: var(--text-17);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-17);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.machine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+  color: var(--ink-300);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+}
+
+.machineName {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The dot of the connection, which gives one ring as the folder opens */
+.dot {
+  position: relative;
+  flex: none;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  margin-left: var(--space-4);
+  border-radius: 50%;
+  background: var(--green-300);
+}
+
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--hairline) solid var(--green-300);
+  border-radius: 50%;
+  opacity: 0;
+  animation: dot-ring var(--motion-ring) var(--ease-out) var(--motion-quick);
+}
+
+@keyframes dot-ring {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+}
+
+.dot[data-lost="true"] {
+  background: var(--amber-300);
+}
+
+.dot[data-lost="true"]::after {
+  animation: none;
+}

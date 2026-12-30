@@ -1,0 +1,60 @@
+/* The waiting bar: eases toward 90% and holds, and is left out with less motion */
+.waitBar {
+  display: block;
+  width: 100%;
+  height: var(--wait-bar);
+  overflow: hidden;
+  border-radius: var(--wait-bar);
+  background: var(--ink-800);
+}
+
+.fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--iris-400);
+  transform-origin: left;
+  animation: wait-ease var(--motion-wait) var(--ease-out) forwards;
+}
+
+@keyframes wait-ease {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(var(--wait-share));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waitBar {
+    visibility: hidden;
+  }
+}
+
+/* A known share fills to its value, also with less motion */
+.shareBar {
+  display: block;
+  width: 100%;
+  height: var(--wait-bar);
+  border: 0;
+  border-radius: var(--wait-bar);
+  background: var(--ink-800);
+  appearance: none;
+}
+
+.shareBar::-webkit-progress-bar {
+  border-radius: var(--wait-bar);
+  background: var(--ink-800);
+}
+
+.shareBar::-webkit-progress-value {
+  border-radius: var(--wait-bar);
+  background: var(--iris-400);
+}
+
+.shareBar::-moz-progress-bar {
+  border-radius: var(--wait-bar);
+  background: var(--iris-400);
+}

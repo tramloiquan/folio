@@ -1,0 +1,75 @@
+/* The band across the top, then the column of the step under it */
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: auto;
+  background: var(--ink-950);
+  animation: screen-in var(--motion-panel) var(--ease-out);
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The band runs up under the title strip, and holds the ribbon and the heading */
+.band {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  min-height: var(--band-connect);
+  padding: 0 var(--space-16);
+}
+
+.bandColumn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--width-connect-column);
+  padding: var(--title-inset) 0 var(--space-24);
+}
+
+/* The ribbon hangs from the top edge of the band, at the left end of the column */
+.ribbon {
+  left: 0;
+}
+
+.place {
+  margin: 0;
+  color: var(--ink-300);
+  font-size: var(--text-13);
+  line-height: var(--line-13);
+}
+
+.heading {
+  margin: 0;
+  color: var(--ink-100);
+  font-family: var(--font-heading);
+  font-size: var(--text-28);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-28);
+  overflow-wrap: anywhere;
+}
+
+/* A new step fades in while it rises; less motion leaves the fade */
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: calc(100% - 2 * var(--space-16));
+  max-width: var(--width-connect-column);
+  margin: var(--space-32) auto var(--space-48);
+  animation: step-in var(--motion-panel) var(--ease-out);
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise));
+  }
+}

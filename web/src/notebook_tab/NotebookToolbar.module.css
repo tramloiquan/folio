@@ -1,0 +1,116 @@
+.toolbar {
+  position: relative;
+  z-index: var(--layer-raised);
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  height: var(--height-toolbar);
+  padding: 0 var(--space-12);
+  background: var(--ink-900);
+}
+
+/* The open list of environments lies over the menus of the cells */
+.toolbar:has([aria-expanded="true"]) {
+  z-index: var(--layer-overlay);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.chipHolder {
+  position: relative;
+  min-width: 0;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  max-width: 100%;
+  height: var(--control-height);
+  margin: 0;
+  padding: 0 var(--space-8);
+  border: 0;
+  border-radius: var(--corner-control);
+  background: var(--ink-850);
+  color: var(--ink-300);
+  font: inherit;
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+  cursor: pointer;
+}
+
+.chip:hover {
+  color: var(--ink-100);
+}
+
+.chipText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dot {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+}
+
+.dot[data-dot="ring"] {
+  border: var(--box-line) solid var(--ink-500);
+}
+
+.dot[data-dot="amber"] {
+  background: var(--amber-300);
+}
+
+.dot[data-dot="green"] {
+  background: var(--green-300);
+}
+
+.dot[data-dot="red"] {
+  background: var(--red-300);
+}
+
+/* Heard by a screen reader and seen by nobody, since the chip shows the same words */
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A tab under 720 px wide shows the actions as icons, so the toolbar fits */
+.wide {
+  display: contents;
+}
+
+.narrow {
+  display: none;
+}
+
+@container (width < 720px) {
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: contents;
+  }
+}

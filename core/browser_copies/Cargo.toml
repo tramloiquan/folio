@@ -1,0 +1,20 @@
+[package]
+name = "browser_copies"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+dirs = "=7.0.0"
+folder_source = { version = "0.1.0", path = "../folder_source" }
+tempfile = "=3.27.0"
+thiserror = "=2.0.21"
+tokio = { version = "=1.55.0", features = ["fs", "io-util", "process", "rt", "time"] }
+tracing = "=0.1.45"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+ssh_connection = { path = "../ssh_connection" }
+sysconf = { path = "../sysconf" }
+tokio = { version = "=1.55.0", features = ["macros", "rt", "rt-multi-thread"] }

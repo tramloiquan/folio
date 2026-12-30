@@ -1,0 +1,16 @@
+/* The column of the contents beside the cells; the page inside is clear, so the tab shows through */
+.holder {
+  position: absolute;
+  inset-block: 0;
+}
+
+/* Hidden at its size, so the frame keeps its list and comes back at once */
+.holder[data-place="hidden"] {
+  visibility: hidden;
+}
+
+/* The panel lies in a frame over all of the cells, so a click beside it closes it */
+.holder[data-place="panel"] {
+  z-index: var(--layer-overlay);
+  inset-inline-start: 0;
+}

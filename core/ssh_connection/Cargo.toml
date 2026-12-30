@@ -1,0 +1,21 @@
+[package]
+name = "ssh_connection"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+getrandom = "=0.4.4"
+glob = "=0.3.4"
+rustix = { version = "=1.1.7", features = ["process"] }
+tempfile = "=3.27.0"
+thiserror = "=2.0.21"
+tokio = { version = "=1.55.0", features = ["io-util", "macros", "net", "process", "rt", "sync", "time"] }
+tracing = "=0.1.45"
+zeroize = "=1.9.2"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+sysconf = { path = "../sysconf" }
+tokio = { version = "=1.55.0", features = ["macros", "rt-multi-thread"] }

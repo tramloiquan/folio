@@ -1,0 +1,59 @@
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.tip {
+  position: absolute;
+  left: 50%;
+  z-index: var(--layer-raised);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--corner-control);
+  background: var(--ink-850);
+  box-shadow: var(--shadow-raised);
+  color: var(--ink-200);
+  font-size: var(--text-12);
+  font-weight: var(--weight-text);
+  line-height: var(--line-12);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: fade var(--motion-quick) var(--ease-out);
+}
+
+/* Why the control cannot run now, under its name */
+.detail {
+  display: block;
+  color: var(--ink-400);
+}
+
+.tip[data-side="below"] {
+  top: 100%;
+  margin-top: var(--space-4);
+}
+
+.tip[data-side="above"] {
+  bottom: 100%;
+  margin-bottom: var(--space-4);
+}
+
+.tip::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: var(--space-4);
+}
+
+.tip[data-side="below"]::before {
+  bottom: 100%;
+}
+
+.tip[data-side="above"]::before {
+  top: 100%;
+}
+
+/* A key cap in the box is lighter than a cap on the page, so its letters read on the dark box */
+.tip kbd {
+  color: var(--ink-200);
+}

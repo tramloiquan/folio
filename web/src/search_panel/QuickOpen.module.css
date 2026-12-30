@@ -1,0 +1,117 @@
+.box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+/* The search icon stands inside the field, before the typed text */
+.searchIcon {
+  position: absolute;
+  top: calc((var(--control-height-large) - var(--icon-size)) / 2);
+  left: var(--space-12);
+  display: flex;
+  color: var(--ink-400);
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  height: var(--control-height-large);
+  margin: 0;
+  padding: 0 var(--space-16) 0
+    calc(var(--space-12) + var(--icon-size) + var(--space-8));
+  border: var(--hairline) solid var(--ink-500);
+  border-radius: var(--corner-control);
+  background: var(--ink-900);
+  color: var(--ink-200);
+  font: inherit;
+  font-size: var(--text-14);
+  line-height: var(--line-14);
+}
+
+.input::placeholder {
+  color: var(--ink-400);
+  opacity: 1;
+}
+
+.list {
+  max-height: var(--width-hint-card);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--row-height-list);
+  padding: 0 var(--space-12);
+  overflow: hidden;
+  border-radius: var(--corner-control);
+  color: var(--ink-100);
+  font-size: var(--text-13);
+  line-height: var(--line-13);
+  white-space: pre;
+  cursor: default;
+}
+
+.row:hover {
+  background: var(--ink-800);
+}
+
+.row[aria-selected="true"] {
+  background: var(--ink-750);
+}
+
+.name {
+  flex: none;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-400);
+  font-family: var(--font-code);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+  text-overflow: ellipsis;
+}
+
+/* The bar of the chosen row, a second sign beside its color */
+.row[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--space-4);
+  inset-inline-start: 0;
+  width: var(--ring-width);
+  background: var(--iris-400);
+}
+
+.match {
+  color: var(--iris-300);
+  font-weight: var(--weight-strong);
+}
+
+.code {
+  color: var(--apricot-300);
+}
+
+.note {
+  min-height: var(--line-12);
+  margin: 0;
+  color: var(--ink-400);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+}
+
+.note:empty {
+  display: none;
+}

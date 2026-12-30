@@ -1,0 +1,30 @@
+/* The open book of the empty editor, in tokens only */
+.book {
+  display: block;
+  flex: none;
+  width: var(--book-width);
+  height: var(--book-height);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pages {
+  fill: var(--iris-900);
+  stroke: var(--iris-400);
+  stroke-width: var(--ring-width);
+}
+
+.spine {
+  stroke: var(--iris-400);
+  stroke-width: var(--ring-width);
+}
+
+.lines {
+  stroke: var(--ink-600);
+  stroke-width: var(--ring-width);
+}
+
+.ribbon {
+  fill: var(--apricot-400);
+}

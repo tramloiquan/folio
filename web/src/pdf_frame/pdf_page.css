@@ -1,0 +1,183 @@
+/* The look of the PDF frame; a page keeps its own colors */
+@import "../app/global.css";
+
+html {
+  overflow-anchor: none;
+  background: var(--ink-950);
+  scrollbar-color: var(--ink-600) transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--ink-950);
+}
+
+.pdf-root {
+  position: relative;
+  min-width: 100%;
+  width: max-content;
+  min-height: 100vh;
+}
+
+/* The column grows past the screen with the zoom, and centers a page that is narrower */
+.pdf-column {
+  --page-scale: 1;
+
+  display: grid;
+  justify-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16);
+}
+
+/* A page is white until its picture is there; its size is in points, and the scale turns them into pixels */
+.pdf-page {
+  position: relative;
+  width: calc(var(--page-scale) * var(--page-width) * 1px);
+  height: calc(var(--page-scale) * var(--page-height) * 1px);
+  overflow: clip;
+  contain: strict;
+  background: var(--white);
+}
+
+.pdf-picture,
+.pdf-part {
+  position: absolute;
+  display: block;
+}
+
+.pdf-note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: var(--space-32);
+  background: var(--ink-900);
+  color: var(--ink-300);
+  font-family: var(--font-interface);
+  font-size: var(--text-14);
+  line-height: var(--line-14);
+  text-align: center;
+}
+
+/* Matches: a tint that keeps the letters readable, and an outline that also shows on a dark page */
+.pdf-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.find-match {
+  position: absolute;
+  border-radius: var(--ring-offset);
+  outline: var(--hairline) solid var(--amber-300);
+}
+
+.find-match::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--amber-300) 45%, transparent);
+  mix-blend-mode: multiply;
+}
+
+.find-current {
+  outline: var(--ring-width) solid var(--amber-900);
+  box-shadow: 0 0 0 calc(2 * var(--ring-width)) var(--amber-300);
+}
+
+.find-current::before {
+  background: var(--amber-300);
+}
+
+/* Letters: invisible runs over the picture, in the places and sizes that PDF.js sets as variables */
+.pdf-letters {
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  color-scheme: only light;
+  line-height: 1;
+  text-align: initial;
+  text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  transform-origin: 0 0;
+}
+
+.pdf-letters[data-main-rotation="90"] {
+  transform: rotate(90deg) translateY(-100%);
+}
+
+.pdf-letters[data-main-rotation="180"] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+
+.pdf-letters[data-main-rotation="270"] {
+  transform: rotate(270deg) translateX(-100%);
+}
+
+.pdf-letters :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.pdf-letters > span {
+  --font-height: 0;
+  --scale-x: 1;
+  --rotate: 0deg;
+
+  z-index: 1;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x))
+    scale(var(--min-font-size-inv));
+}
+
+.pdf-letters ::selection {
+  background: color-mix(in srgb, var(--iris-600) 45%, transparent);
+  color: transparent;
+}
+
+.pdf-letters br::selection {
+  background: transparent;
+}
+
+/* Covers the empty places of a page during a drag, so the selection does not jump to the end of the page */
+.pdf-letters-end {
+  position: absolute;
+  inset: 100% 0 0;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.pdf-letters.is-selecting .pdf-letters-end {
+  top: 0;
+}
+
+/* The two ends of the text, which Select All reaches when only a few pages are drawn */
+.pdf-edge {
+  position: absolute;
+  left: 0;
+  color: transparent;
+  font-size: var(--hairline);
+  pointer-events: none;
+}
+
+.pdf-edge:first-child {
+  top: 0;
+}
+
+.pdf-edge:last-child {
+  bottom: 0;
+}
