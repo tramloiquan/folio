@@ -1,0 +1,41 @@
+/* The bookmark ribbon: the only apricot of the frame */
+.ribbon {
+  display: block;
+  flex: none;
+  fill: var(--apricot-400);
+}
+
+.ribbon[data-size="start"] {
+  width: var(--ribbon-start-width);
+  height: var(--ribbon-start-height);
+}
+
+.ribbon[data-size="connect"] {
+  width: var(--ribbon-connect-width);
+  height: var(--ribbon-connect-height);
+}
+
+.ribbon[data-size="settings"] {
+  width: var(--ribbon-settings-width);
+  height: var(--ribbon-settings-height);
+}
+
+.ribbon[data-size="tab"] {
+  width: var(--ribbon-tab-width);
+  height: var(--ribbon-tab-height);
+}
+
+/* It drops in from above its top edge; less motion makes the time zero */
+.ribbon[data-drops="true"] {
+  animation: ribbon-drop var(--motion-ribbon) var(--ease-out) both;
+}
+
+@keyframes ribbon-drop {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}

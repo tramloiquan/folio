@@ -1,0 +1,116 @@
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--space-4);
+  color: var(--ink-300);
+  font-size: var(--text-13);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-13);
+}
+
+.status,
+.failure {
+  margin: var(--space-4) 0 0;
+  color: var(--ink-400);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+}
+
+.failure {
+  color: var(--red-300);
+}
+
+/* Four lines that keep their shape; the line height grows with the size */
+.sample {
+  margin: 0;
+  padding: var(--space-12) var(--space-16) var(--space-12) var(--space-8);
+  overflow-x: auto;
+  flex-shrink: 0;
+  border-radius: var(--corner-card);
+  background: var(--ink-900);
+  color: var(--code-plain);
+  line-height: var(--line-editor);
+}
+
+.sampleLine {
+  white-space: pre;
+}
+
+.sampleNumber {
+  display: inline-block;
+  min-width: var(--space-32);
+  padding-inline-end: var(--space-16);
+  color: var(--ink-400);
+  text-align: end;
+  user-select: none;
+}
+
+.comment {
+  color: var(--code-comment);
+}
+
+.control {
+  color: var(--code-control);
+}
+
+.definition {
+  color: var(--code-function);
+  font-weight: var(--weight-strong);
+}
+
+.keyword {
+  color: var(--code-keyword);
+}
+
+.string {
+  color: var(--code-text);
+}
+
+.variable {
+  color: var(--code-variable);
+}
+
+/* Five still rows hold the place of the fonts while they are read */
+.waitList {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.waitRow {
+  display: flex;
+  align-items: center;
+  height: var(--control-height);
+  padding: 0 var(--space-12);
+}
+
+.waitBar {
+  width: 55%;
+  height: var(--placeholder-bar);
+  border-radius: var(--corner-flat);
+  background: var(--ink-800);
+}
+
+.waitRow[data-place="1"] .waitBar {
+  width: 40%;
+}
+
+.waitRow[data-place="2"] .waitBar {
+  width: 65%;
+}
+
+.waitRow[data-place="3"] .waitBar {
+  width: 35%;
+}
+
+.waitRow[data-place="4"] .waitBar {
+  width: 50%;
+}

@@ -1,0 +1,40 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner-control);
+  background: transparent;
+  color: var(--ink-300);
+  cursor: pointer;
+  transition: background-color var(--motion-press) linear;
+}
+
+.button:hover {
+  background: var(--fill-hover);
+  color: var(--ink-100);
+}
+
+/* A pressed button has the fill and the text of the chosen part of a switch */
+.button[aria-pressed="true"],
+.button[aria-pressed="true"]:hover {
+  background: var(--ink-700);
+  color: var(--ink-100);
+}
+
+.button:is(:disabled, [aria-disabled="true"]),
+.button:is(:disabled, [aria-disabled="true"]):hover {
+  background: transparent;
+  color: var(--ink-400);
+  cursor: not-allowed;
+}

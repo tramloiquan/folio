@@ -1,0 +1,16 @@
+/* The three color families of the kinds of the tree */
+.fileIcon {
+  display: inline-flex;
+  flex: none;
+  color: var(--ink-400);
+}
+
+.fileIcon[data-kind="folder"] {
+  color: var(--iris-400);
+}
+
+.fileIcon[data-kind="markdown"],
+.fileIcon[data-kind="notebook"],
+.fileIcon[data-kind="pdf"] {
+  color: var(--apricot-300);
+}

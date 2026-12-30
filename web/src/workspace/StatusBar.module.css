@@ -1,0 +1,110 @@
+.bar {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-16);
+  height: var(--height-status-bar);
+  padding-inline: var(--space-16);
+  border-top: var(--hairline) solid var(--ink-800);
+  background: var(--ink-950);
+  color: var(--ink-400);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+  white-space: nowrap;
+}
+
+.place,
+.words {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.place {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  max-width: 40%;
+}
+
+.place[data-lost="true"] {
+  color: var(--red-300);
+}
+
+.place > svg {
+  --icon-size: var(--text-13);
+}
+
+.dot {
+  flex: none;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: var(--green-300);
+}
+
+.news {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  color: var(--ink-100);
+}
+
+.newsAction {
+  flex: none;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--corner-flat);
+  background: transparent;
+  color: var(--iris-300);
+  font: inherit;
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+}
+
+.newsAction:hover {
+  background: var(--fill-hover);
+  color: var(--iris-200);
+}
+
+.saves > svg {
+  --icon-size: var(--text-13);
+}
+
+.saves {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.saves[data-tone="problem"] {
+  color: var(--red-300);
+}
+
+.saves[data-tone="waiting"] {
+  color: var(--amber-300);
+}
+
+/* Grows upward over the content, and never takes the pointer from the link */
+.target {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  z-index: var(--layer-raised);
+  width: max-content;
+  max-width: 100%;
+  padding: var(--space-4) var(--space-16);
+  border-start-end-radius: var(--corner-control);
+  background: var(--ink-800);
+  color: var(--ink-100);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}

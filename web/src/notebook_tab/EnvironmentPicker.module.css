@@ -1,0 +1,85 @@
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Hangs under the chip, over the notice and the cells */
+.picker {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-4));
+  inset-inline-end: 0;
+  z-index: var(--layer-overlay);
+  width: 22.5rem;
+  max-width: calc(100cqw - var(--space-24));
+  padding: var(--space-4);
+  border-radius: var(--corner-raised);
+  background: var(--ink-850);
+  box-shadow: var(--shadow-overlay);
+  font-size: var(--text-13);
+  line-height: var(--line-13);
+  animation: fade var(--motion-quick) var(--ease-out);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--icon-size) minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--corner-control);
+  color: var(--ink-300);
+  cursor: pointer;
+}
+
+.row:hover,
+.row:focus {
+  background: var(--fill-hover);
+}
+
+.row:focus-visible {
+  outline-offset: calc(-1 * var(--ring-width));
+}
+
+.row[aria-selected="true"] {
+  background: var(--ink-750);
+  box-shadow: inset var(--ring-width) 0 var(--iris-400);
+}
+
+.row[aria-disabled="true"],
+.row[aria-disabled="true"] .name {
+  color: var(--ink-400);
+  cursor: not-allowed;
+}
+
+.tick {
+  color: var(--iris-300);
+}
+
+.name {
+  overflow: hidden;
+  color: var(--ink-100);
+  font-weight: var(--weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder {
+  grid-column: 2 / 4;
+  color: var(--ink-400);
+  font-family: var(--font-code);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+  overflow-wrap: anywhere;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-block-start: var(--space-4);
+  padding: var(--space-4) var(--space-8) var(--space-4) 0;
+  border-block-start: var(--hairline) solid var(--ink-800);
+  color: var(--ink-400);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+}

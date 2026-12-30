@@ -1,0 +1,110 @@
+/* One cell: a gutter, a box, and the room of its block, through which the pointer reaches the frame under the list */
+.cell {
+  position: relative;
+  outline: none;
+  pointer-events: none;
+}
+
+/* The sign of a chosen row, as in the tree */
+.cell[data-chosen="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--space-8));
+  width: var(--ring-width);
+  border-radius: var(--ring-width);
+  background: var(--iris-400);
+}
+
+.cell:focus-visible::before {
+  width: var(--mark-width);
+}
+
+.gutter {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--space-48);
+  padding-top: var(--space-12);
+  color: var(--ink-400);
+  font-family: var(--font-code);
+  font-size: var(--text-12);
+  line-height: var(--line-editor);
+  cursor: default;
+  pointer-events: auto;
+}
+
+.run[data-edited="true"] {
+  color: var(--ink-500);
+}
+
+.runButton {
+  margin-inline-start: calc(-1 * var(--space-4));
+  font-family: var(--font-interface);
+}
+
+/* Lies between the box and the place of the first output */
+.wait {
+  position: absolute;
+  inset-inline: var(--space-48) 0;
+  padding-block-start: var(--space-4);
+}
+
+.edited {
+  font-family: var(--font-interface);
+  opacity: 0;
+}
+
+.gutter:hover .edited,
+.cell[data-chosen="true"] .edited {
+  opacity: 1;
+}
+
+.box {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--space-48) 0;
+  border-radius: var(--corner-card);
+  background: var(--ink-850);
+  pointer-events: auto;
+}
+
+/* An outline takes no room, so the text does not move when the mode changes */
+.cell[data-mode="edit"] > .box {
+  outline: var(--hairline) solid var(--iris-400);
+}
+
+.editor {
+  height: 100%;
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-12);
+  color: var(--ink-400);
+  line-height: var(--line-editor);
+  cursor: default;
+}
+
+/* The menu lies on the upper edge of the cell */
+.menu {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--space-12));
+  inset-inline-end: var(--space-8);
+  z-index: var(--layer-raised);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--corner-raised);
+  background: var(--ink-800);
+  box-shadow: var(--shadow-raised);
+  pointer-events: auto;
+}
+
+/* The first cell often opens with a long title, so its menu stands in the space over it */
+.menu[data-first="true"] {
+  inset-block: auto calc(100% + var(--space-2));
+}

@@ -1,0 +1,19 @@
+/* The contents of a notebook in a page of their own, on top of the stylesheet of the Markdown page
+   - The page is clear, so the tab shows through: as a column beside the cells, or as a panel over all of them
+   - The panel keeps the rules of the Markdown page; the column fills this page, which the tab makes as wide as the column */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: clip;
+  background: transparent;
+}
+
+@media screen {
+  .page-contents[data-side]:not([data-open]):not([hidden]) {
+    display: block;
+    height: 100%;
+    overflow-y: auto;
+    padding: var(--space-48) var(--space-16) var(--space-48) var(--space-32);
+  }
+}

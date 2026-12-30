@@ -1,0 +1,24 @@
+[package]
+name = "documents"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+dirs = "=7.0.0"
+folder_source = { version = "0.1.0", path = "../folder_source" }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+sha2 = "=0.11.3"
+tempfile = "=3.27.0"
+thiserror = "=2.0.21"
+tokio = { version = "=1.55.0", features = ["rt", "sync"] }
+tracing = "=0.1.45"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+rustix = { version = "=1.1.7", features = ["process"] }
+ssh_connection = { path = "../ssh_connection" }
+sysconf = { path = "../sysconf" }
+tokio = { version = "=1.55.0", features = ["io-util", "macros", "net", "rt-multi-thread", "time"] }

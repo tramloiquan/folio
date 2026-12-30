@@ -1,0 +1,17 @@
+/* The band gradient of the title page, which Start, Connect, the folder cover, and Settings share */
+.band {
+  position: relative;
+  background: var(--band-frame);
+  color: var(--ink-100);
+}
+
+/* A band on an ink-900 surface runs into that surface */
+.band[data-surface="editor"] {
+  background: var(--band-dark);
+}
+
+/* The ribbon hangs from the top edge of the band */
+.ribbon {
+  position: absolute;
+  top: 0;
+}

@@ -1,0 +1,31 @@
+/* Wide enough to grab, over both columns, with a thin line in its middle */
+.edge {
+  position: relative;
+  z-index: var(--layer-raised);
+  flex: none;
+  width: var(--space-8);
+  margin-inline: calc(-1 * var(--space-4));
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.edge::after {
+  content: "";
+  position: absolute;
+  background: var(--ink-800);
+  transition: background-color var(--motion-press) linear;
+}
+
+.edge::after {
+  inset-block: 0;
+  inset-inline-start: calc(50% - var(--hairline) / 2);
+  width: var(--hairline);
+}
+
+.edge:hover::after {
+  background: var(--iris-400);
+}
+
+.edge:focus-visible {
+  outline-offset: calc(-1 * var(--ring-width));
+}

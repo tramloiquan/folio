@@ -1,0 +1,296 @@
+/* The block layer of a notebook frame and the look of every output, on top of the stylesheet of the Markdown page
+   - The page paints the color of the tab around the cells and never scrolls, so the wheel moves the window page
+   - The colors of outputs are those of the terminal */
+:root {
+  /* The Lucide drawings of `info` and `triangle-alert`, used as masks */
+  --nb-icon-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+  --nb-icon-maximize: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M9 21H3v-6'/%3E%3Cpath d='M21 3l-7 7'/%3E%3Cpath d='M3 21l7-7'/%3E%3C/svg%3E");
+  --nb-icon-minimize: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14h6v6'/%3E%3Cpath d='M20 10h-6V4'/%3E%3Cpath d='M14 10l7-7'/%3E%3Cpath d='M3 21l7-7'/%3E%3C/svg%3E");
+  --nb-icon-warning: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: clip;
+  background: var(--ink-900);
+}
+
+.nb-layer {
+  position: relative;
+  height: 100%;
+}
+
+.nb-block {
+  position: absolute;
+  display: flow-root;
+}
+
+/* The one box of the outputs of a cell: as high as they are up to the limit that the layer sets, and then it scrolls.
+   - The wheel goes on to the notebook at the end of the box by the browser's own chaining, so no overscroll rule stands here */
+.nb-box {
+  max-height: var(--nb-box-max);
+  overflow: hidden auto;
+  scrollbar-color: var(--ink-600) transparent;
+  scrollbar-width: thin;
+}
+
+/* One picture a little higher than the box shows whole, since half a plot is of no use */
+.nb-box[data-lone-picture] {
+  max-height: calc(var(--nb-box-max) * 1.5);
+}
+
+.nb-block[data-expanded="true"] > .nb-box {
+  max-height: none;
+  overflow: visible;
+}
+
+.nb-box:focus-visible {
+  outline: var(--ring-width) solid var(--iris-400);
+  outline-offset: calc(-1 * var(--ring-width));
+}
+
+/* The button lies over the box, so it stays at the top right while the box scrolls; it shows under the pointer and on focus, and only for a box that has more output than it shows */
+.nb-box-button {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-16);
+  display: none;
+  width: var(--space-24);
+  height: var(--space-24);
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner-control);
+  background: var(--ink-800);
+  color: var(--ink-200);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.nb-block[data-capped] > .nb-box-button {
+  display: block;
+}
+
+.nb-block[data-capped]:hover > .nb-box-button,
+.nb-block[data-capped]:focus-within > .nb-box-button {
+  opacity: 1;
+}
+
+.nb-box-button:focus-visible {
+  outline: var(--ring-width) solid var(--iris-400);
+}
+
+.nb-box-button::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-4);
+  background: currentColor;
+  mask: var(--nb-icon-maximize) center / contain no-repeat;
+}
+
+.nb-block[data-expanded="true"] > .nb-box-button::before {
+  mask-image: var(--nb-icon-minimize);
+}
+
+/* The lines of a Markdown cell end at the column of the Markdown page, from the left edge of the block
+   - A table, a code box, a diagram, a formula, and a picture use the whole width of the block
+   - Only a page with a language is capped, so the HTML of an output has no greatest width */
+.nb-block
+  > .folio-page[data-layout="cell"][lang]
+  > :not(
+    .code-box,
+    .table-box,
+    .diagram,
+    .diagram-source,
+    .formula-box,
+    .image-figure,
+    p:has(> img:only-child)
+  ) {
+  max-width: var(--page-column);
+}
+
+/* The list keeps the space between two cells, so a cell of text adds none of its own */
+.nb-block > .folio-page > :last-child {
+  margin-bottom: 0;
+}
+
+.nb-output + .nb-output,
+.nb-note + .nb-output {
+  margin-top: var(--space-8);
+}
+
+/* A text that Python printed in pieces reads as one */
+.nb-output[data-stream="stdout"] + .nb-output[data-stream="stdout"],
+.nb-output[data-stream="stderr"] + .nb-output[data-stream="stderr"] {
+  margin-top: 0;
+}
+
+/* Text of a cell, kept as it was printed; a long line scrolls in its own box */
+.nb-text {
+  margin: 0;
+  overflow-x: auto;
+  color: var(--ink-200);
+  font-family: var(--font-code);
+  font-size: var(--text-13);
+  font-variant-ligatures: none;
+  line-height: var(--line-13);
+  white-space: pre;
+  scrollbar-color: var(--ink-600) transparent;
+}
+
+.nb-output[data-stream="stderr"] {
+  padding-left: var(--space-12);
+  box-shadow: inset var(--ring-width) 0 var(--amber-300);
+}
+
+.nb-cut {
+  color: var(--ink-400);
+}
+
+/* The quiet lines: what is hidden, and why an output is not drawn */
+.nb-note {
+  margin: 0;
+  color: var(--ink-400);
+  font-family: var(--font-interface);
+  font-size: var(--text-13);
+  line-height: var(--line-13);
+  overflow-wrap: anywhere;
+}
+
+[data-icon] {
+  position: relative;
+  padding-left: var(--space-24);
+}
+
+[data-icon]::before {
+  content: "";
+  position: absolute;
+  top: var(--space-2);
+  left: 0;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  background: currentColor;
+  mask: var(--nb-icon-info) center / contain no-repeat;
+}
+
+[data-icon="warning"]::before {
+  background: var(--red-300);
+  mask-image: var(--nb-icon-warning);
+}
+
+/* An error: its name and message, then the traceback in the colors of a shell */
+.nb-output[data-kind="error"] {
+  padding: var(--space-12);
+  border-radius: var(--corner-card);
+  background: var(--red-900);
+}
+
+.nb-error-title {
+  margin: 0;
+  color: var(--ink-100);
+  font-size: var(--text-13);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-13);
+  overflow-wrap: anywhere;
+}
+
+.nb-error-title + * {
+  margin-top: var(--space-8);
+}
+
+/* HTML of an output: the dark page at the size of the outputs, with numbers aligned right */
+.nb-output[data-kind="html"] > .folio-page {
+  font-size: var(--text-14);
+  line-height: var(--line-editor);
+}
+
+.nb-output[data-kind="html"] .table-box {
+  scrollbar-color: var(--ink-600) transparent;
+}
+
+.nb-output[data-kind="html"] table {
+  width: auto;
+  font-size: var(--text-13);
+  line-height: var(--line-13);
+}
+
+.nb-output[data-kind="html"] :is(th, td) {
+  padding: var(--space-4) var(--space-12);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.nb-output[data-kind="html"] th {
+  border-bottom: 0;
+  color: var(--ink-100);
+  font-size: var(--text-13);
+}
+
+.nb-output[data-kind="html"] thead th {
+  border-bottom: var(--hairline) solid var(--ink-600);
+}
+
+/* The row names of pandas are quieter than its header */
+.nb-output[data-kind="html"] tbody th {
+  border-bottom: var(--hairline) solid var(--ink-800);
+  background: none;
+  color: var(--ink-300);
+  font-weight: var(--weight-text);
+}
+
+.nb-output[data-kind="html"] tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.nb-picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--corner-control);
+}
+
+.nb-output[data-kind="formula"] {
+  color: var(--ink-100);
+}
+
+/* The named colors of a shell */
+.nb-text :is(.ansi-black, .ansi-bright-black) {
+  color: var(--ink-400);
+}
+
+.nb-text :is(.ansi-red, .ansi-bright-red) {
+  color: var(--red-300);
+}
+
+.nb-text :is(.ansi-green, .ansi-bright-green) {
+  color: var(--green-300);
+}
+
+.nb-text :is(.ansi-yellow, .ansi-bright-yellow) {
+  color: var(--amber-300);
+}
+
+.nb-text :is(.ansi-blue, .ansi-bright-blue) {
+  color: var(--iris-300);
+}
+
+.nb-text :is(.ansi-magenta, .ansi-bright-magenta) {
+  color: var(--rose-300);
+}
+
+.nb-text :is(.ansi-cyan, .ansi-bright-cyan) {
+  color: var(--sky-300);
+}
+
+.nb-text .ansi-white {
+  color: var(--ink-200);
+}
+
+.nb-text .ansi-bright-white {
+  color: var(--ink-100);
+}
+
+.nb-text .ansi-bold {
+  font-weight: var(--weight-strong);
+}

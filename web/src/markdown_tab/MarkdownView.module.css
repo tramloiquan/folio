@@ -1,0 +1,108 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--ink-900);
+  container-type: inline-size;
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  height: var(--height-toolbar);
+  padding: 0 var(--space-12);
+  background: var(--ink-900);
+}
+
+/* In Page mode the toolbar reads as part of the page under it */
+.view:has(> .content:not([data-mode="page"])) > .toolbar {
+  border-bottom: var(--hairline) solid var(--ink-800);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* A tab under 720 px wide shows Contents and Open in browser as icons, so the toolbar fits */
+.wide,
+.narrow {
+  display: contents;
+}
+
+.narrow {
+  display: none;
+}
+
+@container (width < 720px) {
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: contents;
+  }
+}
+
+.content {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+}
+
+.content[data-mode="side_by_side"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.source {
+  min-width: 0;
+  min-height: 0;
+}
+
+.page {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--ink-900);
+}
+
+/* The light sheet sits in a dark margin, which the frame draws on as well */
+.content[data-page="light"] .page {
+  background: var(--ink-950);
+}
+
+.content[data-mode="side_by_side"] .page {
+  border-left: var(--hairline) solid var(--ink-800);
+}
+
+/* Hidden at its full size, so the frame keeps its drawings and can give a copy */
+.content[data-mode="source"] .page {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.holder {
+  height: 100%;
+}
+
+/* A narrow tab puts the source above the page */
+@container (width < 720px) {
+  .content[data-mode="side_by_side"] {
+    grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr);
+  }
+
+  .content[data-mode="side_by_side"] .page {
+    border-top: var(--hairline) solid var(--ink-800);
+    border-left: 0;
+  }
+}

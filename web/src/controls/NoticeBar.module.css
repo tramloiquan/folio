@@ -1,0 +1,39 @@
+/* A notice bar slides in from above; less motion leaves the fade */
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--rise)));
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-16);
+  font-size: var(--text-14);
+  line-height: var(--line-14);
+  animation: slide var(--motion-panel) var(--ease-out);
+}
+
+.bar[data-tone="amber"] {
+  background: var(--amber-900);
+  color: var(--amber-300);
+}
+
+.bar[data-tone="red"] {
+  background: var(--red-900);
+  color: var(--red-300);
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-8);
+}

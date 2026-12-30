@@ -1,0 +1,142 @@
+.strip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--height-tab-strip);
+  padding-inline-end: var(--space-4);
+  border-bottom: var(--hairline) solid var(--ink-800);
+  background: var(--ink-950);
+}
+
+.list {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  max-width: 100%;
+  padding-inline-end: var(--space-4);
+  border-inline-end: var(--hairline) solid var(--ink-800);
+  color: var(--ink-400);
+  font-size: var(--text-13);
+  line-height: var(--line-13);
+}
+
+.item:hover {
+  color: var(--ink-200);
+}
+
+/* The open tab has the color of the editor, and covers the line under the strip */
+.item[data-active="true"] {
+  height: calc(100% + var(--hairline));
+  margin-bottom: calc(-1 * var(--hairline));
+  background: var(--ink-900);
+  color: var(--ink-100);
+}
+
+/* The bookmark ribbon hangs from the top edge of the open tab, a second sign beside its color */
+.ribbon {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--space-4);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  height: 100%;
+  padding-inline: var(--space-16) var(--space-4);
+  cursor: default;
+  user-select: none;
+}
+
+/* Inside the tab, so the scroll box does not cut the ring */
+.tab:focus-visible {
+  outline-offset: calc(-1 * var(--ring-width));
+}
+
+.name,
+.folder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+/* A long name ends in an ellipsis, so one tab never fills the strip; the title gives the whole path */
+.name {
+  max-width: var(--width-tab-name);
+}
+
+.folder {
+  max-width: var(--width-tab-folder);
+  color: var(--ink-400);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+}
+
+.sign {
+  display: flex;
+  flex: none;
+}
+
+.sign[data-problem="true"] {
+  color: var(--red-300);
+}
+
+.dot {
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: var(--ink-300);
+}
+
+.close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner-control);
+  background: transparent;
+  color: var(--ink-400);
+  opacity: 0;
+  transition: opacity var(--motion-press) linear;
+}
+
+/* The close button shows on the open tab and under the pointer, and the pin of a pinned tab always */
+.item[data-pinned="true"] .close,
+.item[data-active="true"] .close,
+.item:hover .close {
+  opacity: 1;
+}
+
+.close:hover {
+  background: var(--fill-hover);
+  color: var(--ink-100);
+}
+
+.hidden {
+  position: absolute;
+  width: var(--hairline);
+  height: var(--hairline);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

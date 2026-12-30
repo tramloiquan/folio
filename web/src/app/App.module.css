@@ -1,0 +1,64 @@
+/* A message in the middle of the window, which scrolls when the window is low */
+.message {
+  display: flex;
+  height: 100dvh;
+  overflow: auto;
+  padding: var(--space-32) var(--space-16);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 100%;
+  max-width: var(--width-column);
+  margin: auto;
+}
+
+.title {
+  margin: 0;
+  color: var(--ink-100);
+  font-family: var(--font-heading);
+  font-size: var(--text-22);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-22);
+}
+
+.text {
+  margin: 0;
+  color: var(--ink-300);
+  font-size: var(--text-14);
+  line-height: var(--line-14);
+  overflow-wrap: anywhere;
+}
+
+/* The notice of a folder that did not open, over the top edge of any screen */
+.notice {
+  position: fixed;
+  inset: var(--title-inset) 0 auto;
+  z-index: var(--layer-overlay);
+}
+
+/* The title strip of macOS, over the top edge of every screen; it moves the window */
+.titleStrip {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--layer-title-strip);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--height-title-strip);
+  padding: 0 var(--space-96);
+  color: var(--ink-400);
+  font-size: var(--text-12);
+  line-height: var(--line-12);
+  user-select: none;
+  cursor: default;
+}
+
+.titleText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

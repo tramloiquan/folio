@@ -1,0 +1,21 @@
+# core
+core/target/
+core/desktop/gen/
+core/sysconf/.env
+
+# web
+web/node_modules/
+web/dist/
+web/*.local
+web/*.tsbuildinfo
+web/playwright-report/
+web/test-results/
+web/.vitest/
+
+# shared
+/docs/
+data/
+.DS_Store
+
+# design pictures and samples
+build/

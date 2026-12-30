@@ -1,0 +1,104 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  height: var(--control-height);
+  margin: 0;
+  padding: 0 var(--space-12);
+  border: var(--hairline) solid transparent;
+  border-radius: var(--corner-control);
+  background: transparent;
+  color: var(--ink-200);
+  font: inherit;
+  font-size: var(--text-13);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-13);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-press) linear,
+    border-color var(--motion-press) linear;
+}
+
+.button[data-size="large"] {
+  height: var(--control-height-large);
+  padding: 0 var(--space-16);
+  font-size: var(--text-14);
+  line-height: var(--line-14);
+}
+
+.button[data-variant="main"] {
+  background: var(--iris-600);
+  color: var(--white);
+}
+
+.button[data-variant="main"]:hover {
+  background: var(--main-hover);
+}
+
+.button[data-variant="danger"] {
+  background: var(--red-600);
+  color: var(--white);
+}
+
+.button[data-variant="danger"]:hover {
+  background: var(--danger-hover);
+}
+
+.button[data-variant="second"] {
+  border-color: var(--ink-700);
+  color: var(--ink-300);
+}
+
+.button[data-variant="second"]:hover {
+  color: var(--ink-100);
+}
+
+.button[data-variant="second"]:hover {
+  background: var(--fill-hover);
+}
+
+/* A pressed button has the fill and the text of the chosen part of a switch */
+.button[aria-pressed="true"],
+.button[aria-pressed="true"]:hover {
+  background: var(--ink-700);
+  color: var(--ink-100);
+}
+
+.button[data-variant="quiet"] {
+  color: var(--iris-300);
+}
+
+.button[data-variant="quiet"]:hover {
+  background: var(--fill-hover);
+  color: var(--iris-200);
+}
+
+.button:is(:disabled, [aria-disabled="true"]),
+.button:is(:disabled, [aria-disabled="true"]):hover {
+  border-color: var(--ink-800);
+  background: transparent;
+  color: var(--ink-400);
+  cursor: not-allowed;
+}
+
+.button[data-variant="main"]:is(:disabled, [aria-disabled="true"]),
+.button[data-variant="danger"]:is(:disabled, [aria-disabled="true"]),
+.button[data-variant="main"]:is(:disabled, [aria-disabled="true"]):hover,
+.button[data-variant="danger"]:is(:disabled, [aria-disabled="true"]):hover {
+  border-color: transparent;
+  background: var(--ink-700);
+}
+
+.button[data-variant="quiet"]:is(:disabled, [aria-disabled="true"]),
+.button[data-variant="quiet"]:is(:disabled, [aria-disabled="true"]):hover {
+  border-color: transparent;
+}

@@ -1,0 +1,57 @@
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: var(--height-folder-list);
+  /* The text of a row lines up with the field, and its fill reaches past it */
+  margin: 0 calc(-1 * var(--space-12));
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  padding: var(--space-8) var(--space-12);
+  border: 0;
+  border-radius: var(--corner-control);
+  background: transparent;
+  color: var(--ink-100);
+  font: inherit;
+  font-size: var(--text-14);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-14);
+  text-align: start;
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--ink-800);
+}
+
+.name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.note {
+  margin: 0;
+  color: var(--ink-400);
+  font-size: var(--text-13);
+  line-height: var(--line-13);
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-8);
+}

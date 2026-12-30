@@ -1,0 +1,148 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--ink-950);
+  animation: screen-in var(--motion-panel) var(--ease-out);
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The frame of a page would take the pointer away from the edge */
+.screen[data-dragged="true"] .main {
+  pointer-events: none;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--ink-950);
+}
+
+.tree {
+  flex: 1;
+  min-height: 0;
+}
+
+/* The box with a set height, in which the results scroll */
+.search {
+  flex: 1;
+  min-height: 0;
+}
+
+.tree[hidden],
+.search[hidden] {
+  display: none;
+}
+
+/* Quiet, not faded, so the names keep their contrast while the server is gone */
+.tree[data-lost="true"] [role="treeitem"]:not([aria-selected="true"]) {
+  color: var(--ink-400);
+}
+
+/* The content starts under the title strip; the sidebar runs up beside it */
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: var(--title-inset);
+  background: var(--ink-950);
+}
+
+/* The terminal tab lies over this box, so it takes the whole content area */
+.panel {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* The empty editor: the book, the heading, and the card of hints */
+.hints {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-24) var(--space-16) var(--space-48);
+  border-top: var(--hairline) solid var(--ink-800);
+  background: var(--ink-900);
+  color: var(--ink-400);
+}
+
+.hintHeading {
+  margin: var(--space-24) 0 0;
+  color: var(--ink-100);
+  font-family: var(--font-heading);
+  font-size: var(--text-22);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-22);
+}
+
+.hintLine {
+  margin: var(--space-4) 0 0;
+  color: var(--ink-400);
+  font-size: var(--text-13);
+  line-height: var(--line-13);
+}
+
+.hintList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(var(--width-hint-card), 100%);
+  margin: var(--space-24) 0 0;
+  padding: var(--space-4);
+  border-radius: var(--corner-card);
+  background: var(--ink-850);
+  list-style: none;
+}
+
+.hint {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  width: 100%;
+  min-height: calc(var(--control-height) + var(--space-8));
+  margin: 0;
+  padding-inline: var(--space-12);
+  border: 0;
+  border-radius: var(--corner-control);
+  background: transparent;
+  color: var(--ink-300);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--motion-press) linear;
+}
+
+.hint > svg {
+  color: var(--ink-400);
+}
+
+.hint:hover {
+  background: var(--fill-hover);
+  color: var(--ink-100);
+}
+
+.hintName {
+  flex: 1;
+}
+
+.keys {
+  display: flex;
+  gap: var(--space-4);
+}

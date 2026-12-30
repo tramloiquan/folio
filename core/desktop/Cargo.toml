@@ -1,0 +1,42 @@
+[package]
+name = "desktop"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+anyhow = "=1.0.105"
+bridge = { version = "0.1.0", path = "../bridge" }
+browser_copies = { version = "0.1.0", path = "../browser_copies" }
+dirs = "=7.0.0"
+documents = { version = "0.1.0", path = "../documents" }
+rfd = { version = "=0.18.0", default-features = false, features = ["gtk3"] }
+settings = { version = "0.1.0", path = "../settings" }
+ssh_connection = { version = "0.1.0", path = "../ssh_connection" }
+sysconf = { version = "0.1.0", path = "../sysconf" }
+tauri = { version = "=2.13.1", default-features = false, features = ["wry", "compression", "custom-protocol", "x11", "macos-proxy"] }
+tokio = { version = "=1.55.0", features = ["rt", "signal", "sync", "time"] }
+tracing = "=0.1.45"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "=0.6.5"
+objc2-app-kit = { version = "=0.3.2", default-features = false, features = ["std", "libc", "objc2-core-graphics", "NSApplication", "NSEvent", "NSGraphicsContext", "NSMenu", "NSMenuItem", "NSResponder", "NSRunningApplication", "NSWindow", "NSWorkspace"] }
+objc2-foundation = { version = "=0.3.2", default-features = false, features = ["std", "NSArray", "NSDictionary", "NSGeometry", "NSProcessInfo", "NSString", "NSUserDefaults", "NSValue"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = { version = "=3.1.0", features = ["v2_20"] }
+
+[lints]
+workspace = true
+
+[build-dependencies]
+anyhow = "=1.0.105"
+tauri-build = { version = "=2.8.1", default-features = false, features = ["config-json"] }
+
+[dev-dependencies]
+serde_json = "=1.0.157"
+tempfile = "=3.27.0"
+tokio = { version = "=1.55.0", features = ["macros", "rt-multi-thread"] }
+
+[[bin]]
+name = "folio"
+path = "src/main.rs"
